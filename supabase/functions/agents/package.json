@@ -4,8 +4,5 @@
   "type": "module",
   "scripts": {
     "test": "node test/smoke.mjs"
-  },
-  "dependencies": {
-    "@anthropic-ai/sdk": "1.16.0"
   }
 }

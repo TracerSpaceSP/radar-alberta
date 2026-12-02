@@ -8,7 +8,6 @@ verify_jwt = false
 # Called by the public site; protected by CORS, per-IP and daily limits, and jobs read from the database.
 [functions.agents]
 verify_jwt = false
-import_map = "./functions/agents/deno.json"
 
 # One-off loader (idempotent). The deployed copy is a 410 stub; redeploy only to rebuild from data/.
 [functions.seed]

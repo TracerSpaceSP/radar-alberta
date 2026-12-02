@@ -1,5 +1,0 @@
-{
-  "imports": {
-    "@anthropic-ai/sdk": "npm:@anthropic-ai/sdk@1.16.0"
-  }
-}

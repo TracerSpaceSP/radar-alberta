@@ -401,7 +401,7 @@ pre.json { margin: 10px 0 0; max-height: 220px; overflow: auto; background: var(
   <div class="cv">
     <form class="cv-l" id="cv-form" novalidate>
       <h2 id="cv-title">Encontre as vagas que combinam com você</h2>
-      <p class="lead">O Claude lê o currículo e devolve um perfil sem nome, e-mail ou telefone. O resultado mostra o que combina e o que falta em cada vaga real.</p>
+      <p class="lead">A IA lê o currículo e devolve um perfil sem nome, e-mail ou telefone. O resultado mostra o que combina e o que falta em cada vaga real.</p>
       <div class="fld"><label for="sample">Ver um exemplo pronto</label><select id="sample"></select></div>
       <label class="drop" id="drop" for="cv-file" tabindex="0"><b>Arraste o seu currículo aqui</b><span>ou clique para escolher. PDF ou TXT, até 5 MB.</span></label>
       <input type="file" id="cv-file" accept=".pdf,.txt,application/pdf,text/plain" hidden>
@@ -409,15 +409,15 @@ pre.json { margin: 10px 0 0; max-height: 220px; overflow: auto; background: var(
       <p class="err" id="file-err" hidden></p>
       <div class="fld"><span>Cidades de interesse</span><div class="checks" id="pref-cities"></div></div>
       <div class="fld"><label for="pref-sal">Salário mínimo por ano (CAD)</label><input type="number" id="pref-sal" min="0" step="1000" placeholder="Ex.: 60000"></div>
-      <label class="check"><input type="checkbox" id="consent"> Autorizo o envio do currículo à API do Claude (Anthropic) só para gerar estas recomendações. O site não guarda o arquivo.</label>
+      <label class="check"><input type="checkbox" id="consent"> Autorizo o envio do currículo à API do Gemini (Google, plano pago: o Google não usa os dados para treinar modelos nem guarda a conversa) só para gerar estas recomendações. O site não guarda o arquivo.</label>
       <div class="cv-actions"><button class="pill pill-dark" type="submit" id="run" disabled>Analisar currículo</button></div>
     </form>
     <div class="cv-r">
       <div class="steps" id="steps">
         <div class="step"><b>Validação</b>Tipo e tamanho do arquivo</div>
-        <div class="step"><b>AnalistaCurriculo</b>Claude Sonnet 5.5 monta o perfil anônimo</div>
+        <div class="step"><b>AnalistaCurriculo</b>Gemini monta o perfil anônimo</div>
         <div class="step"><b>Filtro</b>Ocupação, cidade e salário</div>
-        <div class="step"><b>ParserJob</b>Claude Sonnet 5.5 dá notas de 0 a 100</div>
+        <div class="step"><b>ParserJob</b>Gemini dá notas de 0 a 100</div>
         <div class="step"><b>Nota final</b>Calculada no código</div>
       </div>
       <p class="cv-note" id="cv-note"></p>
@@ -429,7 +429,7 @@ pre.json { margin: 10px 0 0; max-height: 220px; overflow: auto; background: var(
 <script type="application/json" id="jobs-data">__JOBS__</script>
 <script>
 const TODAY = new Date();
-const API_URL = "__API_URL__"; // Supabase Edge Function "agents" (Claude Sonnet 5.5); empty = examples only
+const API_URL = "__API_URL__"; // Supabase Edge Function "agents" (Gemini Flash-Lite); empty = examples only
 const SUPA_URL = "__SUPABASE_URL__", SUPA_KEY = "__SUPABASE_KEY__"; // publishable key: read-only RPC radar_jobs()
 const LOW_WAGE = 36, PAUSE_CITIES = ["Calgary", "Edmonton"];
 const TOWNS = __TOWNS__;
@@ -685,7 +685,7 @@ const heroEl = $("#inicio");
 const onScroll = () => document.body.classList.toggle("scrolled", window.scrollY > heroEl.offsetHeight - 90);
 addEventListener("scroll", onScroll, { passive: true }); onScroll();
 
-/* ---------- resume: agents on Claude Sonnet 5.5. Examples are real Sonnet outputs on real postings; the final order is computed here ---------- */
+/* ---------- resume: live agents run on Gemini; the examples are earlier Claude Sonnet 5.5 outputs on real postings; the final order is computed here ---------- */
 const SAMPLES = __SAMPLES__;
 const LEVEL = { advanced: "avançado", intermediate: "intermediário", basic: "básico", native: "nativo", unknown: "nível não informado" };
 const SEN = { entry: "Iniciante", junior: "Júnior", mid: "Pleno", senior: "Sênior", lead: "Liderança", executive: "Executivo", unknown: "Senioridade não informada" };
@@ -799,7 +799,7 @@ async function analyze() {
     const out = await api("/match", { profile, preferences: prefs, job_ids: ids });
     cvRun = { label: f.name, profile, evaluations: out.evaluations };
     setSteps(["done", "done", "done", "done", "done"]);
-    $("#cv-note").innerHTML = `<b>Análise de ${esc(f.name)} concluída.</b> ${ids.length} vagas reais avaliadas pelo Claude Sonnet 5.5. Mude cidades, salário ou situação para reordenar sem nova análise.`;
+    $("#cv-note").innerHTML = `<b>Análise de ${esc(f.name)} concluída.</b> ${ids.length} vagas reais avaliadas pelo Gemini. Mude cidades, salário ou situação para reordenar sem nova análise.`;
     renderMatches();
   } catch (err) {
     setSteps([]);
@@ -807,7 +807,7 @@ async function analyze() {
   }
   updateRun();
 }
-let aiLive = false; // set by GET /status: the server has a Claude key
+let aiLive = false; // set by GET /status: the server has a Gemini key
 const updateRun = () => { $("#run").disabled = !(aiLive && chosen && $("#consent").checked); };
 function acceptFile(f) {
   const err = $("#file-err"); err.hidden = true; if (!f) return;

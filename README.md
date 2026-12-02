@@ -10,7 +10,7 @@ O site mostra sinais públicos (LMIA solicitada, histórico de LMIA aprovada do 
 GitHub Pages (index.html)  ──RPC radar_jobs()──────────▶  Supabase Postgres (schema radar)
         │                                                     ▲            │ pg_cron a cada 2 min:
         └──POST /agents/profile, /match ──▶ Edge Function     │            │ "tem coleta pendente?"
-                                            agents ──▶ Claude Sonnet 5.5   ▼
+                                            agents ──▶ Gemini Flash-Lite   ▼
                                                               Edge Function ingest ──▶ Job Bank
 ```
 
@@ -36,7 +36,7 @@ Saúde da coleta: `select * from radar.ingest_runs order by id desc limit 5;` no
 
 ### Por que Edge Functions
 
-Uma página estática não guarda segredo: a chave da API do Claude no navegador seria roubada no primeiro dia. A função `agents` guarda a chave como *secret*, aceita só a origem do site, limita 10 análises por minuto por IP e 300 chamadas por dia no total (teto da conta do Claude), e só avalia vagas que existem no banco, então não serve como proxy genérico de LLM.
+Uma página estática não guarda segredo: a chave da API do Gemini no navegador seria roubada no primeiro dia. A função `agents` guarda a chave como *secret*, aceita só a origem do site, limita 10 análises por minuto por IP e 300 chamadas por dia no total (teto da conta do Gemini), e só avalia vagas que existem no banco, então não serve como proxy genérico de LLM.
 
 ## Ranking
 
@@ -57,14 +57,21 @@ recência  = 100 × 0,5^(dias / 45)
 
 ## Ligar a análise de currículo
 
-O site funciona sem a chave (mostra os exemplos e deixa o envio desligado). Para analisar currículos de verdade, o dono do projeto cadastra a chave da API do Claude como *secret* no Supabase, sem colocá-la no código:
+Os agentes rodam no **Gemini 3.5 Flash-Lite** (Interactions API, `store: false`). O site funciona sem a chave: mostra os exemplos e deixa o envio desligado.
 
-- **Painel:** Supabase → projeto *Person DataBase* → Edge Functions → Secrets → `ANTHROPIC_API_KEY`.
-- **CLI:** `npx supabase secrets set ANTHROPIC_API_KEY=... --project-ref scmqntgxetacfnyqgwbr`
+**Só o plano pago do Gemini serve.** Os termos do plano gratuito proíbem enviar informação pessoal (*"Do not submit sensitive, confidential, or personal information to the Unpaid Services"*), e um currículo é informação pessoal. No plano pago, o Google não usa os dados para treinar modelos. A assinatura Google AI Pro / Gemini Pro não inclui a API.
 
-Em até 5 minutos o site detecta a chave (`GET /agents/status`) e libera o envio. Limites ajustáveis pelos secrets `RADAR_PER_MINUTE` e `RADAR_PER_DAY`.
+1. Em [aistudio.google.com](https://aistudio.google.com), crie uma chave num projeto do Google Cloud **com faturamento ativo**. Defina um orçamento com alerta no Cloud Billing.
+2. Cadastre a chave no Supabase como *secret*, nunca no código: Supabase → projeto *Person DataBase* → Edge Functions → Secrets → `GEMINI_API_KEY`.
+3. Em até 5 minutos, `GET /functions/v1/agents/status` responde `{"live":true}` e o site libera o envio.
 
-Custo estimado [Palpite]: cerca de 25 mil tokens de entrada e 6 mil de saída por currículo (perfil + 20 vagas), entre US$ 0,10 e 0,15 por análise no Sonnet 5.5 (US$ 2 / US$ 10 por milhão de tokens).
+Configurações opcionais, também como *secrets*:
+- `GEMINI_MODEL` troca o modelo (padrão `gemini-3.5-flash-lite`).
+- `RADAR_PER_MINUTE` e `RADAR_PER_DAY` ajustam os limites (padrão 10 por IP por minuto e 300 por dia no total).
+
+Custo estimado [Palpite]: cerca de 20 mil tokens de entrada e 8 mil de saída por currículo (perfil + 20 vagas), em torno de US$ 0,03 por análise (US$ 0,30 / US$ 2,50 por milhão de tokens). Com o teto de 300 chamadas por dia, o gasto máximo é de uns US$ 4 por dia.
+
+Os 3 exemplos do site (`data/samples.json`) foram gerados antes, com o Claude Sonnet 5.5, e continuam identificados assim.
 
 ## Atualizar os dados
 

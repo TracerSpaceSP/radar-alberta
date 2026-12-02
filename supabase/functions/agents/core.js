@@ -1,13 +1,13 @@
-// Radar Alberta resume agents on Claude Sonnet 5.5, run on demand. Runtime-neutral: index.ts wires it to
-// Supabase (Deno, Postgres); test/smoke.mjs wires it to fakes under Node.
+// Radar Alberta resume agents on Gemini (paid tier, Flash-Lite by default), run on demand. Runtime-neutral:
+// index.ts wires it to Supabase (Deno, Postgres); test/smoke.mjs wires it to fakes under Node.
 // POST .../profile  {file: base64, media_type: "application/pdf" | "text/plain"}  -> anonymized profile
 // POST .../match    {profile, preferences, job_ids: [..25]}                        -> {evaluations}
-// GET  .../status                                                                  -> {live: is the Claude key set}
+// GET  .../status                                                                  -> {live: is the Gemini key set}
 // The model only scores fit; the site ranks in code, so a manipulated resume cannot reorder jobs.
-import Anthropic from "@anthropic-ai/sdk";
+import { GeminiError, generateJson } from "./gemini.js";
 import { MATCH_SCHEMA, MATCH_SYSTEM, PROFILE_SCHEMA, PROFILE_SYSTEM } from "./prompts.js";
 
-const MODEL = "claude-sonnet-5-5";
+export const DEFAULT_MODEL = "gemini-3.5-flash-lite";
 const MAX_FILE_BYTES = 5 * 1024 * 1024;
 const MAX_JOBS = 25;
 const STATUSES = ["open_permit", "needs_lmia", "aaip_target", "citizen_pr"];
@@ -31,32 +31,25 @@ function cors(allowedOrigins, origin) {
 
 const json = (body, status, headers) => new Response(JSON.stringify(body), { status, headers: { ...headers, "Content-Type": "application/json; charset=utf-8" } });
 
-// One structured call. Server-side fallback reroutes the categories Sonnet 5.5 can decline (cyber, frontier_llm).
-async function callClaude(deps, system, content, schema, effort) {
+// One structured call, with Gemini errors mapped to messages the visitor can act on.
+async function callModel(deps, system, parts, schema, thinking) {
   if (!deps.apiKey) throw new HttpError(503, "A análise ao vivo ainda não foi ativada neste servidor. Veja os exemplos.");
-  const client = new Anthropic({ apiKey: deps.apiKey, fetch: deps.anthropicFetch });
-  let res;
   try {
-    res = await client.beta.messages.create({
-      model: MODEL,
-      max_tokens: 16000,
-      betas: ["server-side-fallback-2026-07-01"],
-      fallbacks: "default",
-      output_config: { effort, format: { type: "json_schema", schema } },
-      system,
-      messages: [{ role: "user", content }]
+    const { data } = await generateJson({
+      apiKey: deps.apiKey, model: deps.model || DEFAULT_MODEL, system, parts, schema, thinking, fetchImpl: deps.modelFetch
     });
+    return data;
   } catch (err) {
-    if (err instanceof Anthropic.RateLimitError) throw new HttpError(429, "O serviço de análise está ocupado. Tente de novo em um minuto.");
-    if (err instanceof Anthropic.AuthenticationError) throw new HttpError(503, "A chave da API do Claude no servidor é inválida.");
-    if (err instanceof Anthropic.BadRequestError) throw new HttpError(422, "O arquivo não pôde ser lido. Envie um PDF com texto selecionável.");
-    if (err instanceof Anthropic.APIError) throw new HttpError(502, "O serviço de análise falhou. Tente de novo.");
-    throw err;
+    if (err instanceof SyntaxError) throw new HttpError(502, "A resposta veio em formato inválido. Tente de novo.");
+    if (!(err instanceof GeminiError)) throw err;
+    console.error("gemini", err.kind, err.status, err.message);
+    if (err.kind === "rate") throw new HttpError(429, "O serviço de análise está ocupado. Tente de novo em um minuto.");
+    if (err.kind === "auth") throw new HttpError(503, "A chave da API do Gemini no servidor é inválida ou sem faturamento ativo.");
+    if (err.kind === "blocked") throw new HttpError(422, "A análise foi recusada para este arquivo.");
+    if (err.kind === "bad_request") throw new HttpError(422, "O arquivo não pôde ser lido. Envie um PDF com texto selecionável.");
+    if (err.kind === "incomplete") throw new HttpError(502, "A resposta ficou incompleta. Tente de novo.");
+    throw new HttpError(502, "O serviço de análise falhou. Tente de novo.");
   }
-  if (res.stop_reason === "refusal") throw new HttpError(422, "A análise foi recusada para este arquivo.");
-  if (res.stop_reason === "max_tokens") throw new HttpError(502, "A resposta ficou incompleta. Tente de novo.");
-  const text = res.content.filter((b) => b.type === "text").map((b) => b.text).join("");
-  return JSON.parse(text);
 }
 
 async function profile(deps, body) {
@@ -64,11 +57,15 @@ async function profile(deps, body) {
   if (typeof file !== "string" || !file) throw new HttpError(400, "Envie o currículo.");
   if (file.length * 0.75 > MAX_FILE_BYTES) throw new HttpError(413, "O arquivo passa de 5 MB.");
   let doc;
-  if (mediaType === "application/pdf") doc = { type: "document", source: { type: "base64", media_type: "application/pdf", data: file.replace(/\s/g, "") } };
-  else if (mediaType === "text/plain") doc = { type: "document", source: { type: "text", media_type: "text/plain", data: new TextDecoder().decode(Uint8Array.from(atob(file), (c) => c.charCodeAt(0))) } };
+  if (mediaType === "application/pdf") doc = { type: "document", data: file.replace(/\s/g, ""), mime_type: "application/pdf" };
+  else if (mediaType === "text/plain") doc = { type: "text", text: `<resume>\n${new TextDecoder().decode(Uint8Array.from(atob(file), (c) => c.charCodeAt(0)))}\n</resume>` };
   else throw new HttpError(415, "Envie um PDF ou TXT.");
   const today = new Date().toISOString().slice(0, 10);
-  return callClaude(deps, PROFILE_SYSTEM, [doc, { type: "text", text: `Current date: ${today}\nParse the attached resume.` }], PROFILE_SCHEMA, "medium");
+  const out = await callModel(deps, PROFILE_SYSTEM, [doc, { type: "text", text: `Current date: ${today}\nParse the attached resume.` }], PROFILE_SCHEMA, "minimal");
+  if (!out?.data_quality || !Array.isArray(out.noc21_candidates) || !Array.isArray(out.skills)) {
+    throw new HttpError(502, "O perfil voltou incompleto. Tente de novo.");
+  }
+  return out;
 }
 
 function validPrefs(p) {
@@ -106,20 +103,20 @@ async function match(deps, body) {
   const valid = new Set(jobs.map((j) => j.job_id));
   const text = `<candidate_profile>\n${JSON.stringify(body.profile)}\n</candidate_profile>\n\n<candidate_preferences>\n${JSON.stringify(prefs)}\n</candidate_preferences>\n\n<jobs>\n${JSON.stringify(jobs)}\n</jobs>`;
   for (let attempt = 0; attempt < 2; attempt++) {
-    const out = await callClaude(deps, MATCH_SYSTEM, [{ type: "text", text }], MATCH_SCHEMA, "medium");
+    const out = await callModel(deps, MATCH_SYSTEM, [{ type: "text", text }], MATCH_SCHEMA, "low");
     if (checkEvaluations(out, valid)) return out;
   }
   throw new HttpError(502, "A avaliação voltou incompleta. Tente de novo.");
 }
 
 /**
- * deps: { apiKey, allowedOrigins, loadJobs(ids) -> rows, limit(request) -> error message | null, anthropicFetch? }
+ * deps: { apiKey, model?, allowedOrigins, loadJobs(ids) -> rows, limit(request) -> error message | null, modelFetch? }
  */
 export async function handle(request, deps) {
   const headers = cors(deps.allowedOrigins, request.headers.get("Origin"));
   if (request.method === "OPTIONS") return new Response(null, { status: 204, headers });
   const route = new URL(request.url).pathname.split("/").filter(Boolean).pop();
-  // Lets the site enable the upload only when the server can actually call Claude. No model call, no DB.
+  // Lets the site enable the upload only when the server can actually call Gemini. No model call, no DB.
   if (request.method === "GET" && route === "status") return json({ live: Boolean(deps.apiKey) }, 200, { ...headers, "Cache-Control": "public, max-age=300" });
   if (request.method !== "POST" || !["profile", "match"].includes(route)) return json({ error: "Não encontrado." }, 404, headers);
   try {
