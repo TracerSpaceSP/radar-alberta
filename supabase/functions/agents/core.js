@@ -1,6 +1,8 @@
-// Radar Alberta API: runs the two resume agents on Claude Sonnet 5.5, on demand.
-// POST /profile  {file: base64, media_type: "application/pdf" | "text/plain"}          -> anonymized profile
-// POST /match    {profile, preferences, job_ids: [..25]}                                -> {evaluations}
+// Radar Alberta resume agents on Claude Sonnet 5.5, run on demand. Runtime-neutral: index.ts wires it to
+// Supabase (Deno, Postgres); test/smoke.mjs wires it to fakes under Node.
+// POST .../profile  {file: base64, media_type: "application/pdf" | "text/plain"}  -> anonymized profile
+// POST .../match    {profile, preferences, job_ids: [..25]}                        -> {evaluations}
+// GET  .../status                                                                  -> {live: is the Claude key set}
 // The model only scores fit; the site ranks in code, so a manipulated resume cannot reorder jobs.
 import Anthropic from "@anthropic-ai/sdk";
 import { MATCH_SCHEMA, MATCH_SYSTEM, PROFILE_SCHEMA, PROFILE_SYSTEM } from "./prompts.js";
@@ -11,17 +13,17 @@ const MAX_JOBS = 25;
 const STATUSES = ["open_permit", "needs_lmia", "aaip_target", "citizen_pr"];
 const SCORE_KEYS = ["skills", "experience", "seniority", "credentials", "language", "preferences"];
 
-class HttpError extends Error {
+export class HttpError extends Error {
   constructor(status, message) { super(message); this.status = status; }
 }
 
-function cors(env, origin) {
-  const allowed = (env.ALLOWED_ORIGINS || "").split(",").map((s) => s.trim()).filter(Boolean);
+function cors(allowedOrigins, origin) {
+  const allowed = (allowedOrigins || "").split(",").map((s) => s.trim()).filter(Boolean);
   const ok = origin && allowed.includes(origin);
   return {
     "Access-Control-Allow-Origin": ok ? origin : allowed[0] || "null",
-    "Access-Control-Allow-Methods": "POST, OPTIONS",
-    "Access-Control-Allow-Headers": "Content-Type",
+    "Access-Control-Allow-Methods": "GET, POST, OPTIONS",
+    "Access-Control-Allow-Headers": "Content-Type, Authorization, apikey, x-client-info",
     "Access-Control-Max-Age": "86400",
     Vary: "Origin"
   };
@@ -30,8 +32,9 @@ function cors(env, origin) {
 const json = (body, status, headers) => new Response(JSON.stringify(body), { status, headers: { ...headers, "Content-Type": "application/json; charset=utf-8" } });
 
 // One structured call. Server-side fallback reroutes the categories Sonnet 5.5 can decline (cyber, frontier_llm).
-async function callClaude(env, system, content, schema, effort) {
-  const client = new Anthropic({ apiKey: env.ANTHROPIC_API_KEY, fetch: env.FETCH });
+async function callClaude(deps, system, content, schema, effort) {
+  if (!deps.apiKey) throw new HttpError(503, "A análise ao vivo ainda não foi ativada neste servidor. Veja os exemplos.");
+  const client = new Anthropic({ apiKey: deps.apiKey, fetch: deps.anthropicFetch });
   let res;
   try {
     res = await client.beta.messages.create({
@@ -45,7 +48,7 @@ async function callClaude(env, system, content, schema, effort) {
     });
   } catch (err) {
     if (err instanceof Anthropic.RateLimitError) throw new HttpError(429, "O serviço de análise está ocupado. Tente de novo em um minuto.");
-    if (err instanceof Anthropic.AuthenticationError) throw new HttpError(500, "A chave da API do Claude não está configurada no servidor.");
+    if (err instanceof Anthropic.AuthenticationError) throw new HttpError(503, "A chave da API do Claude no servidor é inválida.");
     if (err instanceof Anthropic.BadRequestError) throw new HttpError(422, "O arquivo não pôde ser lido. Envie um PDF com texto selecionável.");
     if (err instanceof Anthropic.APIError) throw new HttpError(502, "O serviço de análise falhou. Tente de novo.");
     throw err;
@@ -56,7 +59,7 @@ async function callClaude(env, system, content, schema, effort) {
   return JSON.parse(text);
 }
 
-async function profile(env, body) {
+async function profile(deps, body) {
   const { file, media_type: mediaType } = body;
   if (typeof file !== "string" || !file) throw new HttpError(400, "Envie o currículo.");
   if (file.length * 0.75 > MAX_FILE_BYTES) throw new HttpError(413, "O arquivo passa de 5 MB.");
@@ -65,21 +68,7 @@ async function profile(env, body) {
   else if (mediaType === "text/plain") doc = { type: "document", source: { type: "text", media_type: "text/plain", data: new TextDecoder().decode(Uint8Array.from(atob(file), (c) => c.charCodeAt(0))) } };
   else throw new HttpError(415, "Envie um PDF ou TXT.");
   const today = new Date().toISOString().slice(0, 10);
-  return callClaude(env, PROFILE_SYSTEM, [doc, { type: "text", text: `Current date: ${today}\nParse the attached resume.` }], PROFILE_SCHEMA, "medium");
-}
-
-// Jobs come from the published site data, never from the client, so the endpoint cannot be used as a free-form LLM proxy.
-let jobsCache = null;
-async function loadJobs(env) {
-  if (jobsCache && Date.now() - jobsCache.at < 3600e3) return jobsCache.map;
-  const base = env.SITE_URL.replace(/\/$/, "");
-  const [jobs, details] = await Promise.all(["jobs.json", "details.json"].map((f) => fetch(`${base}/data/${f}`, { cf: { cacheTtl: 3600 } }).then((r) => {
-    if (!r.ok) throw new HttpError(502, "Não foi possível carregar as vagas.");
-    return r.json();
-  })));
-  const map = new Map(jobs.map((j) => [j.id, { ...j, det: details[j.id] || {} }]));
-  jobsCache = { at: Date.now(), map };
-  return map;
+  return callClaude(deps, PROFILE_SYSTEM, [doc, { type: "text", text: `Current date: ${today}\nParse the attached resume.` }], PROFILE_SCHEMA, "medium");
 }
 
 function validPrefs(p) {
@@ -102,46 +91,45 @@ function checkEvaluations(out, ids) {
   return seen.size === ids.size;
 }
 
-async function match(env, body) {
+// Jobs come from the database (deps.loadJobs), never from the client, so the endpoint is not a free-form LLM proxy.
+async function match(deps, body) {
   const ids = [...new Set(Array.isArray(body.job_ids) ? body.job_ids.map(String) : [])].slice(0, MAX_JOBS);
   if (!ids.length) throw new HttpError(400, "Nenhuma vaga para avaliar.");
   if (!body.profile || typeof body.profile !== "object") throw new HttpError(400, "Perfil ausente.");
   const prefs = validPrefs(body.preferences);
-  const all = await loadJobs(env);
-  const jobs = ids.map((id) => all.get(id)).filter(Boolean).map((j) => ({
-    job_id: j.id, title: j.t, company: j.e, city: j.c,
-    salary_min: j.w?.[0] ?? null, salary_max: j.w?.[1] ?? null, salary_unit: j.w?.[2] ?? null,
-    noc21: j.det.n || null, requirements: j.det.r || "(posting details not collected)", lmia_status: j.lm
+  const jobs = (await deps.loadJobs(ids)).map((j) => ({
+    job_id: j.id, title: j.title, company: j.employer, city: j.city,
+    salary_min: j.wage_min ?? null, salary_max: j.wage_max ?? null, salary_unit: j.wage_unit ?? null,
+    noc21: j.noc || null, requirements: j.requirements || "(posting details not collected)", lmia_status: j.lmia_status
   }));
   if (!jobs.length) throw new HttpError(400, "As vagas pedidas não existem.");
   const valid = new Set(jobs.map((j) => j.job_id));
   const text = `<candidate_profile>\n${JSON.stringify(body.profile)}\n</candidate_profile>\n\n<candidate_preferences>\n${JSON.stringify(prefs)}\n</candidate_preferences>\n\n<jobs>\n${JSON.stringify(jobs)}\n</jobs>`;
   for (let attempt = 0; attempt < 2; attempt++) {
-    const out = await callClaude(env, MATCH_SYSTEM, [{ type: "text", text }], MATCH_SCHEMA, "medium");
+    const out = await callClaude(deps, MATCH_SYSTEM, [{ type: "text", text }], MATCH_SCHEMA, "medium");
     if (checkEvaluations(out, valid)) return out;
   }
   throw new HttpError(502, "A avaliação voltou incompleta. Tente de novo.");
 }
 
-export default {
-  async fetch(request, env) {
-    const origin = request.headers.get("Origin");
-    const headers = cors(env, origin);
-    if (request.method === "OPTIONS") return new Response(null, { status: 204, headers });
-    const { pathname } = new URL(request.url);
-    if (request.method !== "POST" || !["/profile", "/match"].includes(pathname)) return json({ error: "Não encontrado." }, 404, headers);
-    try {
-      if (env.LIMITER) {
-        const { success } = await env.LIMITER.limit({ key: request.headers.get("CF-Connecting-IP") || "anon" });
-        if (!success) throw new HttpError(429, "Muitas análises seguidas. Espere um minuto.");
-      }
-      const body = await request.json().catch(() => { throw new HttpError(400, "Corpo da requisição inválido."); });
-      const out = pathname === "/profile" ? await profile(env, body) : await match(env, body);
-      return json(out, 200, headers);
-    } catch (err) {
-      const status = err instanceof HttpError ? err.status : 500;
-      if (status === 500 && !(err instanceof HttpError)) console.error(err);
-      return json({ error: err instanceof HttpError ? err.message : "Erro inesperado." }, status, headers);
-    }
+/**
+ * deps: { apiKey, allowedOrigins, loadJobs(ids) -> rows, limit(request) -> error message | null, anthropicFetch? }
+ */
+export async function handle(request, deps) {
+  const headers = cors(deps.allowedOrigins, request.headers.get("Origin"));
+  if (request.method === "OPTIONS") return new Response(null, { status: 204, headers });
+  const route = new URL(request.url).pathname.split("/").filter(Boolean).pop();
+  // Lets the site enable the upload only when the server can actually call Claude. No model call, no DB.
+  if (request.method === "GET" && route === "status") return json({ live: Boolean(deps.apiKey) }, 200, { ...headers, "Cache-Control": "public, max-age=300" });
+  if (request.method !== "POST" || !["profile", "match"].includes(route)) return json({ error: "Não encontrado." }, 404, headers);
+  try {
+    const blocked = deps.limit ? await deps.limit(request) : null;
+    if (blocked) throw new HttpError(429, blocked);
+    const body = await request.json().catch(() => { throw new HttpError(400, "Corpo da requisição inválido."); });
+    const out = route === "profile" ? await profile(deps, body) : await match(deps, body);
+    return json(out, 200, headers);
+  } catch (err) {
+    if (!(err instanceof HttpError)) console.error(err);
+    return json({ error: err instanceof HttpError ? err.message : "Erro inesperado." }, err instanceof HttpError ? err.status : 500, headers);
   }
-};
+}

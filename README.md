@@ -7,23 +7,36 @@ O site mostra sinais públicos (LMIA solicitada, histórico de LMIA aprovada do 
 ## Arquitetura
 
 ```
-GitHub Pages (index.html estático)  ──POST /profile, /match──▶  Cloudflare Worker (api/)  ──▶  Claude Sonnet 5.5
-        │                                                              │
-        └── data/jobs.json, data/details.json ◀── lidos pelo Worker ───┘
+GitHub Pages (index.html)  ──RPC radar_jobs()──────────▶  Supabase Postgres (schema radar)
+        │                                                     ▲            │ pg_cron a cada 2 min:
+        └──POST /agents/profile, /match ──▶ Edge Function     │            │ "tem coleta pendente?"
+                                            agents ──▶ Claude Sonnet 5.5   ▼
+                                                              Edge Function ingest ──▶ Job Bank
 ```
 
 | Peça | Onde | O que faz |
 |---|---|---|
-| `src/template.html` | repositório | Página única; `tools/build_site.py` injeta vagas, fotos e exemplos e gera `index.html` |
-| `data/jobs.json` | Pages | 1.166 vagas com LMIA em AB (Job Bank, coletadas em 01/12/2026) cruzadas com 4.401 LMIAs aprovadas (2025T3–2026T2) |
-| `data/details.json` | Pages | NOC 2021 e requisitos de cada vaga, da página de detalhe do Job Bank |
-| `data/samples.json` | repositório | 3 currículos fictícios processados pelo Claude Sonnet 5.5 sobre vagas reais (exemplos do site) |
-| `api/` | Cloudflare Workers | Os dois agentes: **AnalistaCurriculo** (PDF → perfil anônimo) e **ParserJob** (perfil + até 20 vagas → notas de 0 a 100) |
-| `.github/workflows/pages.yml` | GitHub Actions | Testa a API, monta o site e publica no Pages a cada push em `main` |
+| `src/template.html` | repositório | Página única; `tools/build_site.py` embute um retrato dos dados (reserva) e gera `index.html` |
+| `supabase/migrations/` | Supabase | Schema `radar` (vagas, listas de LMIA, execuções, limites) e o agendamento |
+| `supabase/functions/ingest` | Supabase | Coleta do Job Bank em fatias de 75 s: busca → detalhes (NOC e requisitos) → histórico LMIA |
+| `supabase/functions/agents` | Supabase | Os dois agentes: **AnalistaCurriculo** (PDF → perfil anônimo) e **ParserJob** (perfil + até 20 vagas → notas de 0 a 100) |
+| `supabase/functions/seed` | repositório | Carga inicial a partir de `data/` (já rodada em 02/12/2026; a cópia no ar é um stub) |
+| `data/` | repositório | Retrato de 01/12/2026: 1.166 vagas, 4.401 LMIAs aprovadas (2025T3–2026T2), exemplos |
+| `.github/workflows/pages.yml` | GitHub Actions | Testa os agentes, monta o site e publica no Pages a cada push em `main` |
 
-### Por que um Worker
+### Atualização a cada 7 horas
 
-Uma página estática não guarda segredo: a chave da API do Claude no navegador seria roubada no primeiro dia. O Worker guarda a chave como *secret*, aceita só a origem do site, limita 10 análises por minuto por IP e só avalia vagas que existem em `data/jobs.json`, então não serve como proxy genérico de LLM.
+1. O pg_cron roda `radar.kick()` a cada 2 minutos. A função só chama a Edge Function `ingest` quando `radar.tick_needed()` diz que há trabalho: a última coleta começou há mais de 7 horas, ou há uma coleta em andamento com fatias pendentes. Horas ociosas não geram nenhuma invocação.
+2. Cada fatia dura até 75 s, espera 5 s entre requisições (o `robots.txt` do Job Bank pede isso) e guarda o progresso em `radar.ingest_runs`. Um *lease* de 160 s impede duas fatias em paralelo.
+3. Fases: **busca** (todas as páginas; vagas novas entram, as que sumiram são fechadas) → **detalhes** (NOC e requisitos das vagas novas, até 400 por coleta) → **finalização** (recalcula o histórico de LMIA do empregador).
+4. Proteções: vagas só são fechadas se a coleta viu pelo menos metade das ativas (um bloqueio não apaga a base); três fatias seguidas com erro marcam a coleta como `failed`, e outra começa 1 hora depois.
+5. O site lê `public.radar_jobs()` com a chave *publishable* (só leitura dessa função). Se o Supabase falhar, mostra o retrato embutido.
+
+Saúde da coleta: `select * from radar.ingest_runs order by id desc limit 5;` no SQL Editor, ou a RPC pública `radar_status()`.
+
+### Por que Edge Functions
+
+Uma página estática não guarda segredo: a chave da API do Claude no navegador seria roubada no primeiro dia. A função `agents` guarda a chave como *secret*, aceita só a origem do site, limita 10 análises por minuto por IP e 300 chamadas por dia no total (teto da conta do Claude), e só avalia vagas que existem no banco, então não serve como proxy genérico de LLM.
 
 ## Ranking
 
@@ -44,33 +57,23 @@ recência  = 100 × 0,5^(dias / 45)
 
 ## Ligar a análise de currículo
 
-O site funciona sem a API (mostra os exemplos). Para analisar currículos de verdade:
+O site funciona sem a chave (mostra os exemplos e deixa o envio desligado). Para analisar currículos de verdade, o dono do projeto cadastra a chave da API do Claude como *secret* no Supabase, sem colocá-la no código:
 
-```bash
-cd api
-npm ci
-npx wrangler login
-npx wrangler secret put ANTHROPIC_API_KEY   # cole a chave quando pedir; nunca a coloque no código
-npx wrangler deploy                          # imprime a URL, ex.: https://radar-alberta-api.<conta>.workers.dev
-```
+- **Painel:** Supabase → projeto *Person DataBase* → Edge Functions → Secrets → `ANTHROPIC_API_KEY`.
+- **CLI:** `npx supabase secrets set ANTHROPIC_API_KEY=... --project-ref scmqntgxetacfnyqgwbr`
 
-Depois, no GitHub: **Settings → Secrets and variables → Actions → Variables → New variable** `RADAR_API_URL` = URL do Worker, e rode o workflow *Testar e publicar* de novo.
+Em até 5 minutos o site detecta a chave (`GET /agents/status`) e libera o envio. Limites ajustáveis pelos secrets `RADAR_PER_MINUTE` e `RADAR_PER_DAY`.
 
 Custo estimado [Palpite]: cerca de 25 mil tokens de entrada e 6 mil de saída por currículo (perfil + 20 vagas), entre US$ 0,10 e 0,15 por análise no Sonnet 5.5 (US$ 2 / US$ 10 por milhão de tokens).
 
 ## Atualizar os dados
 
-```bash
-python -I tools/scrape_jobbank.py data/jobbank_ab_lmia.json        # busca do Job Bank, 5 s entre páginas (robots.txt)
-python -I tools/parse_lmia.py <pasta-com-xlsx> data/lmia_ab.json    # listas de LMIA aprovadas (URLs em tools/lmia_urls.txt)
-python -I tools/build_data.py data/jobbank_ab_lmia.json data/lmia_ab.json data/jobs.json
-python -I tools/crawl_details.py data/jobs.json data/details.json  # NOC e requisitos; retoma de onde parou
-python tools/build_site.py                                         # gera index.html localmente
-```
+Automático (ver acima). Os scripts em `tools/` continuam servindo para regenerar o retrato em `data/` ou testar o parser localmente. As listas de LMIA aprovadas são trimestrais e ainda são carregadas à mão: baixe os novos xlsx (URLs em `tools/lmia_urls.txt`), rode `tools/parse_lmia.py`, faça commit de `data/lmia_ab.json` e reimplante a função `seed` uma vez.
 
 ## Limites conhecidos
 
-- Os dados são uma foto de 01/12/2026; a coleta diária ainda não está automatizada.
+- Só o Job Bank está ligado. As outras fontes do MVP (New Canadian Jobs, jobpostings.alberta.ca, Randstad, Robert Half, Communitech) ainda não.
+- No plano gratuito, o Supabase pausa projetos parados por 7 dias. A coleta a cada 7 horas gera atividade no banco, mas isso não é garantia documentada de que a pausa não acontece.
 - O pré-filtro do currículo usa NOC e palavras do título; ocupações com títulos muito diferentes podem ficar de fora.
 - O teste com 3 currículos fictícios não prova qualidade. Para isso é preciso um conjunto de ~30 currículos reais com a ordem "correta" definida por alguém da área.
 

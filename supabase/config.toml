@@ -1,0 +1,15 @@
+# Supabase CLI settings for `supabase functions deploy` / `supabase db push`. Project: "Person DataBase".
+project_id = "scmqntgxetacfnyqgwbr"
+
+# Called by pg_cron through pg_net; the database lease decides whether there is work, so no JWT.
+[functions.ingest]
+verify_jwt = false
+
+# Called by the public site; protected by CORS, per-IP and daily limits, and jobs read from the database.
+[functions.agents]
+verify_jwt = false
+import_map = "./functions/agents/deno.json"
+
+# One-off loader (idempotent). The deployed copy is a 410 stub; redeploy only to rebuild from data/.
+[functions.seed]
+verify_jwt = true

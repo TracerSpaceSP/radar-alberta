@@ -19,7 +19,7 @@ jobs:
     runs-on: ubuntu-latest
     defaults:
       run:
-        working-directory: api
+        working-directory: supabase/functions/agents
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -38,8 +38,10 @@ jobs:
           python-version: "3.12"
       - name: Montar index.html
         run: python tools/build_site.py
-        env:
+        env: # optional overrides; empty = the project's Supabase defaults in build_site.py
           RADAR_API_URL: ${{ vars.RADAR_API_URL }}
+          RADAR_SUPABASE_URL: ${{ vars.RADAR_SUPABASE_URL }}
+          RADAR_SUPABASE_KEY: ${{ vars.RADAR_SUPABASE_KEY }}
       - name: Separar só o que vai ao ar
         run: |
           mkdir -p _site/data

@@ -377,7 +377,7 @@ pre.json { margin: 10px 0 0; max-height: 220px; overflow: auto; background: var(
 <footer class="wrap foot">
   <div class="foot-top">
     <span class="brand"><svg viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="13" cy="13" r="11.2"/><circle cx="13" cy="13" r="6.4"/><path d="M13 13 L21 5.5"/><circle cx="18.2" cy="16.4" r="1.7" fill="currentColor" stroke="none"/></svg>Radar Alberta</span>
-    <span>Protótipo. Dados de __DATA_DATE__.</span>
+    <span id="foot-date">Protótipo. Dados de __DATA_DATE__.</span>
     <span>Fotos: Pixabay, sob a licença de conteúdo do Pixabay. Elas ilustram a região da vaga, não o empregador.</span>
   </div>
   <div class="foot-cols">
@@ -428,8 +428,9 @@ pre.json { margin: 10px 0 0; max-height: 220px; overflow: auto; background: var(
 
 <script type="application/json" id="jobs-data">__JOBS__</script>
 <script>
-const TODAY = new Date("__TODAY__T12:00:00");
-const API_URL = "__API_URL__"; // Cloudflare Worker running the resume agents on Claude Sonnet 5.5; empty = examples only
+const TODAY = new Date();
+const API_URL = "__API_URL__"; // Supabase Edge Function "agents" (Claude Sonnet 5.5); empty = examples only
+const SUPA_URL = "__SUPABASE_URL__", SUPA_KEY = "__SUPABASE_KEY__"; // publishable key: read-only RPC radar_jobs()
 const LOW_WAGE = 36, PAUSE_CITIES = ["Calgary", "Edmonton"];
 const TOWNS = __TOWNS__;
 const IT_RX = /\b(software|developer|programmer|web|data|database|network|computer|information systems|cyber|devops|systems analyst)\b/i;
@@ -695,7 +696,6 @@ function salaryScore(j, min) {
   const s = clamp((h / LOW_WAGE) * 75);
   return min && h * 2080 < min ? clamp(s * 0.6) : s;
 }
-const itCount = JOBS.filter((j) => IT_RX.test(j.t)).length;
 const PREF_CITIES = ["Calgary", "Edmonton", "Red Deer", "Lethbridge", "Banff", "Canmore"];
 $("#pref-cities").innerHTML = PREF_CITIES.map((c, i) => `<label class="check"><input type="checkbox" value="${c}" ${i < 2 ? "checked" : ""}> ${c}</label>`).join("");
 const minSal = () => Number($("#pref-sal").value) || 0;
@@ -807,7 +807,8 @@ async function analyze() {
   }
   updateRun();
 }
-const updateRun = () => { $("#run").disabled = !(API_URL && chosen && $("#consent").checked); };
+let aiLive = false; // set by GET /status: the server has a Claude key
+const updateRun = () => { $("#run").disabled = !(aiLive && chosen && $("#consent").checked); };
 function acceptFile(f) {
   const err = $("#file-err"); err.hidden = true; if (!f) return;
   if (!/\.(pdf|txt)$/i.test(f.name)) { err.textContent = "Esse formato não é aceito. Envie um PDF ou TXT."; err.hidden = false; return; }
@@ -824,23 +825,57 @@ $("#consent").addEventListener("change", updateRun);
 $("#cv-form").addEventListener("submit", (e) => { e.preventDefault(); if (!$("#run").disabled) analyze(); });
 $("#pref-sal").addEventListener("input", renderMatches);
 $("#pref-cities").addEventListener("change", renderMatches);
-if (!API_URL) $("#file-info").textContent = "A análise do seu próprio currículo entra no ar quando o servidor da API estiver ligado. Por enquanto, veja os exemplos acima.";
+const AI_OFF_MSG = "A análise do seu próprio currículo entra no ar quando o servidor da API estiver ligado. Por enquanto, veja os exemplos acima.";
+$("#file-info").textContent = AI_OFF_MSG;
+async function checkAi() {
+  if (!API_URL) return;
+  try { aiLive = (await (await fetch(API_URL.replace(/\/$/, "") + "/status")).json()).live === true; } catch { aiLive = false; }
+  if (aiLive && !chosen) $("#file-info").textContent = "Nenhum arquivo escolhido.";
+  updateRun();
+}
 const openCv = () => { $("#cv-dlg").showModal(); };
 $("#cv-open").addEventListener("click", openCv); $("#cv-open-2").addEventListener("click", openCv);
 
 /* ---------- init ---------- */
 document.getElementById("hero-art").outerHTML = `<img src="${photoUrl(HERO_PHOTO)}" alt="" fetchpriority="high">`;
-const byCity = {}; JOBS.forEach((j) => { byCity[j.c] = (byCity[j.c] || 0) + 1; });
-$("#s-city").innerHTML = `<option value="">Qualquer cidade</option>` + Object.entries(byCity).sort((a, b) => b[1] - a[1]).map(([c, n]) => `<option value="${esc(c)}">${esc(c)} (${n})</option>`).join("");
-$("#hero-sub").textContent = `${nf.format(JOBS.length)} vagas com LMIA tiradas do Job Bank em __DATA_DATE__, ordenadas pela sua situação de imigração.`;
-const matched = JOBS.filter((j) => j.hp).length;
-$("#f2").innerHTML = `Cruzamos cada empregador com 4.401 LMIAs aprovadas em Alberta entre jul/2025 e jun/2026. <b>${nf.format(matched)} vagas</b> são de empregadores já aprovados.`;
-const occ = {}; JOBS.forEach((j) => { occ[j.t] = (occ[j.t] || 0) + 1; });
-const top3 = Object.entries(occ).sort((a, b) => b[1] - a[1]).slice(0, 3);
-$("#f4").innerHTML = `${top3.map(([t, n]) => `${esc(cap(t))} (${n})`).join(", ")}. Em tecnologia, <b>${itCount} de ${nf.format(JOBS.length)}</b>: para TI, o caminho costuma ser permissão aberta ou AAIP.`;
+// Counters and texts that depend on the job list; runs for the embedded snapshot, then again with live data.
+function paintStats(when) {
+  const byCity = {}; JOBS.forEach((j) => { byCity[j.c] = (byCity[j.c] || 0) + 1; });
+  const keep = $("#s-city").value;
+  $("#s-city").innerHTML = `<option value="">Qualquer cidade</option>` + Object.entries(byCity).sort((a, b) => b[1] - a[1]).map(([c, n]) => `<option value="${esc(c)}">${esc(c)} (${n})</option>`).join("");
+  $("#s-city").value = byCity[keep] ? keep : "";
+  if (!byCity[keep]) state.city = "";
+  $("#hero-sub").textContent = `${nf.format(JOBS.length)} vagas com LMIA tiradas do Job Bank, ${when}, ordenadas pela sua situação de imigração.`;
+  $("#f1").textContent = `Cada vaga abre o anúncio oficial do governo do Canadá. Lista ${when}.`;
+  $("#foot-date").textContent = `Protótipo. Vagas ${when}.`;
+  const matched = JOBS.filter((j) => j.hp).length, itCount = JOBS.filter((j) => IT_RX.test(j.t)).length;
+  $("#f2").innerHTML = `Cruzamos cada empregador com 4.401 LMIAs aprovadas em Alberta entre jul/2025 e jun/2026. <b>${nf.format(matched)} vagas</b> são de empregadores já aprovados.`;
+  const occ = {}; JOBS.forEach((j) => { occ[j.t] = (occ[j.t] || 0) + 1; });
+  const top3 = Object.entries(occ).sort((a, b) => b[1] - a[1]).slice(0, 3);
+  $("#f4").innerHTML = `${top3.map(([t, n]) => `${esc(cap(t))} (${n})`).join(", ")}. Em tecnologia, <b>${itCount} de ${nf.format(JOBS.length)}</b>: para TI, o caminho costuma ser permissão aberta ou AAIP.`;
+  $("#src-on").innerHTML = `<li><span class="dot-ok"></span><b>Job Bank</b>, ${nf.format(JOBS.length)} vagas com LMIA, atualizadas a cada 7 horas</li><li><span class="dot-ok"></span><b>Listas de LMIA aprovadas</b>, 4.401 registros em AB</li><li><span class="dot-ok"></span>${nf.format(matched)} vagas com empregador encontrado</li>`;
+}
+
+// Live list from Supabase (refreshed every 7 hours by the ingest job). Any failure keeps the embedded snapshot.
+async function loadLive() {
+  if (!SUPA_URL) return;
+  try {
+    const r = await fetch(SUPA_URL + "/rest/v1/rpc/radar_jobs", { method: "POST", headers: { apikey: SUPA_KEY, "Content-Type": "application/json" }, body: "{}" });
+    if (!r.ok) return;
+    const { jobs, updated_at: at } = await r.json();
+    if (!Array.isArray(jobs) || jobs.length < 50) return; // empty or broken run: the snapshot is better than nothing
+    JOBS.splice(0, JOBS.length, ...jobs);
+    jobs.forEach((j) => BY_ID.set(j.id, j)); // old entries stay resolvable for the sample analyses
+    const d = at ? new Date(at) : null;
+    paintStats(d ? `atualizadas em ${d.toLocaleDateString("pt-BR")} às ${d.toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" })}` : "atualizadas a cada 7 horas");
+    renderRows(); renderGrid(); renderMatches();
+  } catch { /* offline or blocked: keep the snapshot */ }
+}
+
 $("#thumbs").innerHTML = ["Banff", "Fort McMurray", "Drumheller"].map((c, i) => `<span>${photo(photoName("thumb" + i, c))}</span>`).join("");
-$("#src-on").innerHTML = `<li><span class="dot-ok"></span><b>Job Bank</b>, ${nf.format(JOBS.length)} vagas com LMIA</li><li><span class="dot-ok"></span><b>Listas de LMIA aprovadas</b>, 4.401 registros em AB</li><li><span class="dot-ok"></span>${nf.format(matched)} vagas com empregador encontrado</li>`;
+paintStats("coletadas em __DATA_DATE__");
 syncSavedBtn(); renderRows(); renderGrid(); loadSample(Object.keys(SAMPLES)[0]);
+loadLive(); checkAi();
 </script>
 </body>
 </html>

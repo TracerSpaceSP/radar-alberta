@@ -1,13 +1,18 @@
 """Build index.html from src/template.html and data/. Run from the repo root:
-    python tools/build_site.py [--api https://radar-alberta-api.<conta>.workers.dev]
-The API URL can also come from the RADAR_API_URL environment variable (used by the GitHub Action)."""
+    python tools/build_site.py [--supabase URL --key PUBLISHABLE_KEY] [--api AGENTS_URL]
+The page embeds data/ as a fallback and, in the browser, loads the live list from Supabase (RPC radar_jobs).
+Defaults point at the project's Supabase; env vars RADAR_SUPABASE_URL, RADAR_SUPABASE_KEY and RADAR_API_URL override.
+The key is the *publishable* key (safe in a browser): it can only call the read-only RPC."""
 import argparse, json, os
-from datetime import date
 
 ap = argparse.ArgumentParser()
-ap.add_argument("--api", default=os.environ.get("RADAR_API_URL", ""))
+SUPABASE = "https://scmqntgxetacfnyqgwbr.supabase.co"
+ap.add_argument("--supabase", default=os.environ.get("RADAR_SUPABASE_URL") or SUPABASE)
+ap.add_argument("--key", default=os.environ.get("RADAR_SUPABASE_KEY") or "sb_publishable_bAc1rgMVo205CpSQMmpBJg_LNxD4ILl")
+ap.add_argument("--api", default=os.environ.get("RADAR_API_URL") or None, help="agents function URL; default <supabase>/functions/v1/agents")
 ap.add_argument("--data-date", default=None, help="date the jobs were collected (YYYY-MM-DD)")
 args = ap.parse_args()
+api = (args.api if args.api is not None else args.supabase.rstrip("/") + "/functions/v1/agents").rstrip("/")
 
 jobs = json.load(open("data/jobs.json", encoding="utf-8"))
 details = json.load(open("data/details.json", encoding="utf-8")) if os.path.exists("data/details.json") else {}
@@ -27,8 +32,8 @@ safe = lambda o: json.dumps(o, ensure_ascii=False, separators=(",", ":")).replac
 br = "/".join(reversed(collected.split("-")))
 page = (open("src/template.html", encoding="utf-8").read()
         .replace("__JOBS__", safe(live)).replace("__TOWNS__", safe(towns)).replace("__SAMPLES__", safe(samples))
-        .replace("__API_URL__", args.api.rstrip("/")).replace("__TODAY__", date.today().isoformat())
+        .replace("__API_URL__", api).replace("__SUPABASE_URL__", args.supabase.rstrip("/")).replace("__SUPABASE_KEY__", args.key)
         .replace("__DATA_DATE__", br))
 assert "__" not in page.split("<script>")[-1].split("</script>")[0].replace("__proto__", ""), "unfilled placeholder"
 open("index.html", "w", encoding="utf-8").write(page)
-print(f"index.html: {len(live)} jobs, {sum(1 for j in live if j['n'])} with NOC, api={'on' if args.api else 'off'}")
+print(f"index.html: {len(live)} jobs, {sum(1 for j in live if j['n'])} with NOC, supabase={args.supabase}, api={api or 'off'}")

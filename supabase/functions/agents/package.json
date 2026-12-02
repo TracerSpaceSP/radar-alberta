@@ -1,16 +1,11 @@
 {
-  "name": "radar-alberta-api",
+  "name": "radar-alberta-agents",
   "private": true,
   "type": "module",
   "scripts": {
-    "deploy": "wrangler deploy",
-    "dev": "wrangler dev",
     "test": "node test/smoke.mjs"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "1.16.0"
-  },
-  "devDependencies": {
-    "wrangler": "4.170.0"
   }
 }

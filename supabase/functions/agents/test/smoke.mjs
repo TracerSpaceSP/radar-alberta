@@ -1,16 +1,24 @@
-// Offline smoke test: fakes the Anthropic API and the site data, checks request shape, validation and errors.
-import worker from "../src/index.js";
+// Offline smoke test: fakes the Anthropic API and the database, checks request shape, validation, limits and errors.
+import { handle } from "../core.js";
+
 const sent = [];
 let reply;
 const anthropicFetch = async (url, init) => {
-  sent.push({ url: String(url), body: JSON.parse(init.body), headers: init.headers });
+  sent.push({ url: String(url), body: JSON.parse(init.body) });
   return new Response(JSON.stringify({ id: "msg_1", type: "message", role: "assistant", model: "claude-sonnet-5-5", stop_reason: "end_turn", content: [{ type: "text", text: JSON.stringify(reply) }], usage: { input_tokens: 1, output_tokens: 1 } }), { status: 200, headers: { "content-type": "application/json" } });
 };
-globalThis.fetch = async (url) => new Response(JSON.stringify(String(url).endsWith("jobs.json")
-  ? [{ id: "1", t: "cook", e: "A", c: "Calgary", w: [20, 20, "hour", 20, 20], lm: "requested" }, { id: "2", t: "chef", e: "B", c: "Banff", w: null, lm: "requested" }]
-  : { 1: { n: "63200", r: "Tasks: cook" } }), { headers: { "content-type": "application/json" } });
-const env = { ANTHROPIC_API_KEY: "test", FETCH: anthropicFetch, SITE_URL: "https://x.test/site", ALLOWED_ORIGINS: "https://x.test" };
-const post = (path, body) => worker.fetch(new Request("https://api.test" + path, { method: "POST", headers: { Origin: "https://x.test", "Content-Type": "application/json" }, body: JSON.stringify(body) }), env);
+const DB = {
+  1: { id: "1", title: "cook", employer: "A", city: "Calgary", wage_min: 20, wage_max: 20, wage_unit: "hour", noc: "63200", requirements: "Tasks: cook", lmia_status: "requested" },
+  2: { id: "2", title: "chef", employer: "B", city: "Banff", wage_min: null, wage_max: null, wage_unit: null, noc: null, requirements: null, lmia_status: "requested" }
+};
+let blocked = null;
+const deps = {
+  apiKey: "test", anthropicFetch, allowedOrigins: "https://x.test",
+  loadJobs: async (ids) => ids.map((id) => DB[id]).filter(Boolean),
+  limit: async () => blocked
+};
+const BASE = "https://p.supabase.co/functions/v1/agents";
+const post = (path, body, d = deps) => handle(new Request(BASE + path, { method: "POST", headers: { Origin: "https://x.test", "Content-Type": "application/json" }, body: JSON.stringify(body) }), d);
 const assert = (c, m) => { if (!c) { console.error("FAIL", m); process.exit(1); } console.log("ok", m); };
 
 reply = { schema_version: "1", headline: "x", total_years_experience: 1, seniority: "mid", roles: [], skills: [], education: [], certifications: [], languages: [], noc21_candidates: [], regulated_profession_flags: [], data_quality: { is_resume: true, warnings: [] } };
@@ -26,7 +34,7 @@ reply = { evaluations: [ev("1"), ev("2")] };
 r = await post("/match", { profile: { a: 1 }, preferences: { work_status: "needs_lmia", preferred_cities: ["Calgary"], min_salary_cad_year: 40000 }, job_ids: ["1", "2", "999"] });
 assert(r.status === 200, "match 200");
 const jobsSent = JSON.parse(sent.at(-1).body.messages[0].content[0].text.match(/<jobs>\n(.*)\n<\/jobs>/s)[1]);
-assert(jobsSent.length === 2 && jobsSent[0].noc21 === "63200" && !("eligibility_score" in jobsSent[0]), "jobs come from site data, unknown id dropped");
+assert(jobsSent.length === 2 && jobsSent[0].noc21 === "63200" && !("eligibility_score" in jobsSent[0]), "jobs come from the database, unknown id dropped");
 
 reply = { evaluations: [ev("1")] };
 const before = sent.length;
@@ -37,5 +45,18 @@ r = await post("/match", { profile: { a: 1 }, preferences: { work_status: "x" },
 assert(r.status === 400, "bad status rejected");
 r = await post("/profile", { file: btoa("x"), media_type: "image/png" });
 assert(r.status === 415, "unsupported type rejected");
-r = await worker.fetch(new Request("https://api.test/other", { method: "GET" }), env);
+r = await handle(new Request(BASE + "/other", { method: "GET" }), deps);
 assert(r.status === 404, "unknown route 404");
+
+blocked = "Muitas análises seguidas. Espere um minuto.";
+r = await post("/profile", { file: btoa("x"), media_type: "text/plain" });
+assert(r.status === 429, "rate limit 429");
+blocked = null;
+
+r = await handle(new Request(BASE + "/status"), deps);
+assert(r.status === 200 && (await r.json()).live === true, "status live with key");
+r = await handle(new Request(BASE + "/status"), { ...deps, apiKey: "" });
+assert((await r.json()).live === false, "status off without key");
+
+r = await post("/profile", { file: btoa("x"), media_type: "text/plain" }, { ...deps, apiKey: undefined });
+assert(r.status === 503 && (await r.json()).error.includes("ativada"), "no API key -> 503, no Claude call");
