@@ -1,6 +1,6 @@
 // Supabase entry for the resume agents. Secret GEMINI_API_KEY (a key from a Google Cloud project WITH billing:
 // the free tier forbids personal data) is set by the project owner in Dashboard > Edge Functions > Secrets.
-// Without it the endpoints answer 503 and the site shows the examples. GEMINI_MODEL overrides the model.
+// Without it the endpoints answer 503 and the site shows the examples. GEMINI_MODEL and GEMINI_THINKING_PROFILE / _MATCH override the defaults.
 import postgres from "npm:postgres@3.4.5";
 import { handle } from "./core.js";
 
@@ -17,6 +17,7 @@ async function ipHash(req: Request) {
 const deps = {
   apiKey: Deno.env.get("GEMINI_API_KEY"),
   model: Deno.env.get("GEMINI_MODEL") || undefined,
+  thinking: { profile: Deno.env.get("GEMINI_THINKING_PROFILE") || undefined, match: Deno.env.get("GEMINI_THINKING_MATCH") || undefined },
   allowedOrigins: Deno.env.get("ALLOWED_ORIGINS") ?? "https://tracerspacesp.github.io,http://localhost:8765",
   loadJobs: (ids: string[]) => sql`
     select id, title, employer, city, wage_min::float8, wage_max::float8, wage_unit, noc, requirements, lmia_status

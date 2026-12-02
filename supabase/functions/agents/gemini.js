@@ -27,7 +27,7 @@ export function outputText(res) {
  * One structured call. parts: [{type:"text",text} | {type:"document",data,mime_type}].
  * Retries once on 408/429/5xx (Google's guidance: back off, never retry 400/403).
  */
-export async function generateJson({ apiKey, model, system, parts, schema, thinking = "minimal", maxTokens = 16000, fetchImpl = fetch }) {
+export async function generateJson({ apiKey, model, system, parts, schema, thinking = "low", maxTokens = 16000, fetchImpl = fetch }) {
   const body = JSON.stringify({
     model,
     system_instruction: system,

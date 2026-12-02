@@ -10,7 +10,7 @@ O site mostra sinais públicos (LMIA solicitada, histórico de LMIA aprovada do 
 GitHub Pages (index.html)  ──RPC radar_jobs()──────────▶  Supabase Postgres (schema radar)
         │                                                     ▲            │ pg_cron a cada 2 min:
         └──POST /agents/profile, /match ──▶ Edge Function     │            │ "tem coleta pendente?"
-                                            agents ──▶ Gemini Flash-Lite   ▼
+                                            agents ──▶ Gemini 4 Hydrogen   ▼
                                                               Edge Function ingest ──▶ Job Bank
 ```
 
@@ -57,7 +57,7 @@ recência  = 100 × 0,5^(dias / 45)
 
 ## Ligar a análise de currículo
 
-Os agentes rodam no **Gemini 3.5 Flash-Lite** (Interactions API, `store: false`). O site funciona sem a chave: mostra os exemplos e deixa o envio desligado.
+Os agentes rodam no **Gemini 4 Hydrogen** (`gemini-4-hydrogen`, estável desde 12/11/2026; Interactions API, `store: false`). Raciocínio `low` na leitura do currículo e `medium` na avaliação das vagas. O site funciona sem a chave: mostra os exemplos e deixa o envio desligado.
 
 **Só o plano pago do Gemini serve.** Os termos do plano gratuito proíbem enviar informação pessoal (*"Do not submit sensitive, confidential, or personal information to the Unpaid Services"*), e um currículo é informação pessoal. No plano pago, o Google não usa os dados para treinar modelos. A assinatura Google AI Pro / Gemini Pro não inclui a API.
 
@@ -66,10 +66,13 @@ Os agentes rodam no **Gemini 3.5 Flash-Lite** (Interactions API, `store: false`)
 3. Em até 5 minutos, `GET /functions/v1/agents/status` responde `{"live":true}` e o site libera o envio.
 
 Configurações opcionais, também como *secrets*:
-- `GEMINI_MODEL` troca o modelo (padrão `gemini-3.5-flash-lite`).
+- `GEMINI_MODEL` troca o modelo (padrão `gemini-4-hydrogen`; `gemini-3.5-flash-lite` custa cerca de um terço).
+- `GEMINI_THINKING_PROFILE` e `GEMINI_THINKING_MATCH` mudam o raciocínio (`low`, `medium`, `high`, `xhigh`; o Gemini 4 não aceita `minimal`). Tokens de raciocínio são cobrados como saída.
 - `RADAR_PER_MINUTE` e `RADAR_PER_DAY` ajustam os limites (padrão 10 por IP por minuto e 300 por dia no total).
 
-Custo estimado [Palpite]: cerca de 20 mil tokens de entrada e 8 mil de saída por currículo (perfil + 20 vagas), em torno de US$ 0,03 por análise (US$ 0,30 / US$ 2,50 por milhão de tokens). Com o teto de 300 chamadas por dia, o gasto máximo é de uns US$ 4 por dia.
+Custo estimado [Palpite]: cerca de 20 mil tokens de entrada e 10 a 14 mil de saída, contando o raciocínio, por currículo (perfil + 20 vagas). Isso dá entre US$ 0,10 e 0,14 por análise no Hydrogen (US$ 1,50 / US$ 7,50 por milhão de tokens). Com o teto padrão de 300 chamadas por dia (uns 150 currículos), o gasto máximo fica em torno de US$ 20 por dia; baixe `RADAR_PER_DAY` se quiser um teto menor. Cada chamada registra os tokens usados no log da função (`gemini usage`).
+
+Para comparar com o Claude: `python tools/eval_agents.py saida.json` roda os 3 currículos fictícios de `data/cv/` pela função no ar (6 chamadas pagas) e compara com as saídas do Sonnet em `data/samples.json`.
 
 Os 3 exemplos do site (`data/samples.json`) foram gerados antes, com o Claude Sonnet 5.5, e continuam identificados assim.
 

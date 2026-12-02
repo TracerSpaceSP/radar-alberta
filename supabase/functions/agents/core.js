@@ -1,4 +1,4 @@
-// Radar Alberta resume agents on Gemini (paid tier, Flash-Lite by default), run on demand. Runtime-neutral:
+// Radar Alberta resume agents on Gemini (paid tier, gemini-4-hydrogen by default), run on demand. Runtime-neutral:
 // index.ts wires it to Supabase (Deno, Postgres); test/smoke.mjs wires it to fakes under Node.
 // POST .../profile  {file: base64, media_type: "application/pdf" | "text/plain"}  -> anonymized profile
 // POST .../match    {profile, preferences, job_ids: [..25]}                        -> {evaluations}
@@ -7,7 +7,9 @@
 import { GeminiError, generateJson } from "./gemini.js";
 import { MATCH_SCHEMA, MATCH_SYSTEM, PROFILE_SCHEMA, PROFILE_SYSTEM } from "./prompts.js";
 
-export const DEFAULT_MODEL = "gemini-3.5-flash-lite";
+export const DEFAULT_MODEL = "gemini-4-hydrogen";
+// Gemini 4 accepts low | medium | high (default) | xhigh; "minimal" is rejected. Thinking tokens bill as output.
+const THINKING = { profile: "low", match: "medium" };
 const MAX_FILE_BYTES = 5 * 1024 * 1024;
 const MAX_JOBS = 25;
 const STATUSES = ["open_permit", "needs_lmia", "aaip_target", "citizen_pr"];
@@ -32,12 +34,14 @@ function cors(allowedOrigins, origin) {
 const json = (body, status, headers) => new Response(JSON.stringify(body), { status, headers: { ...headers, "Content-Type": "application/json; charset=utf-8" } });
 
 // One structured call, with Gemini errors mapped to messages the visitor can act on.
-async function callModel(deps, system, parts, schema, thinking) {
+async function callModel(deps, step, system, parts, schema) {
   if (!deps.apiKey) throw new HttpError(503, "A análise ao vivo ainda não foi ativada neste servidor. Veja os exemplos.");
+  const model = deps.model || DEFAULT_MODEL, thinking = deps.thinking?.[step] || THINKING[step];
   try {
-    const { data } = await generateJson({
-      apiKey: deps.apiKey, model: deps.model || DEFAULT_MODEL, system, parts, schema, thinking, fetchImpl: deps.modelFetch
-    });
+    const t0 = Date.now();
+    const { data, usage } = await generateJson({ apiKey: deps.apiKey, model, system, parts, schema, thinking, fetchImpl: deps.modelFetch });
+    // Token counts only (no content): enough to follow cost per analysis in the function logs.
+    console.log("gemini usage", JSON.stringify({ step, model, thinking, ms: Date.now() - t0, ...usage }));
     return data;
   } catch (err) {
     if (err instanceof SyntaxError) throw new HttpError(502, "A resposta veio em formato inválido. Tente de novo.");
@@ -61,7 +65,7 @@ async function profile(deps, body) {
   else if (mediaType === "text/plain") doc = { type: "text", text: `<resume>\n${new TextDecoder().decode(Uint8Array.from(atob(file), (c) => c.charCodeAt(0)))}\n</resume>` };
   else throw new HttpError(415, "Envie um PDF ou TXT.");
   const today = new Date().toISOString().slice(0, 10);
-  const out = await callModel(deps, PROFILE_SYSTEM, [doc, { type: "text", text: `Current date: ${today}\nParse the attached resume.` }], PROFILE_SCHEMA, "minimal");
+  const out = await callModel(deps, "profile", PROFILE_SYSTEM, [doc, { type: "text", text: `Current date: ${today}\nParse the attached resume.` }], PROFILE_SCHEMA);
   if (!out?.data_quality || !Array.isArray(out.noc21_candidates) || !Array.isArray(out.skills)) {
     throw new HttpError(502, "O perfil voltou incompleto. Tente de novo.");
   }
@@ -103,14 +107,14 @@ async function match(deps, body) {
   const valid = new Set(jobs.map((j) => j.job_id));
   const text = `<candidate_profile>\n${JSON.stringify(body.profile)}\n</candidate_profile>\n\n<candidate_preferences>\n${JSON.stringify(prefs)}\n</candidate_preferences>\n\n<jobs>\n${JSON.stringify(jobs)}\n</jobs>`;
   for (let attempt = 0; attempt < 2; attempt++) {
-    const out = await callModel(deps, MATCH_SYSTEM, [{ type: "text", text }], MATCH_SCHEMA, "low");
+    const out = await callModel(deps, "match", MATCH_SYSTEM, [{ type: "text", text }], MATCH_SCHEMA);
     if (checkEvaluations(out, valid)) return out;
   }
   throw new HttpError(502, "A avaliação voltou incompleta. Tente de novo.");
 }
 
 /**
- * deps: { apiKey, model?, allowedOrigins, loadJobs(ids) -> rows, limit(request) -> error message | null, modelFetch? }
+ * deps: { apiKey, model?, thinking?: {profile?, match?}, allowedOrigins, loadJobs(ids) -> rows, limit(request) -> error message | null, modelFetch? }
  */
 export async function handle(request, deps) {
   const headers = cors(deps.allowedOrigins, request.headers.get("Origin"));

@@ -31,20 +31,20 @@ let r = await post("/profile", { file: btoa("%PDF-1.4 fake"), media_type: "appli
 assert(r.status === 200, "profile 200");
 const b = sent[0].body;
 assert(sent[0].url.endsWith("/v1beta/interactions") && sent[0].headers["x-goog-api-key"] === "test", "interactions endpoint, key header");
-assert(b.model === "gemini-3.5-flash-lite" && b.store === false && b.response_format.mime_type === "application/json" && b.response_format.schema.type === "object", "model, store:false, json schema");
+assert(b.model === "gemini-4-hydrogen" && b.store === false && b.response_format.mime_type === "application/json" && b.response_format.schema.type === "object", "model, store:false, json schema");
 assert(b.input[0].type === "document" && b.input[0].mime_type === "application/pdf" && typeof b.input[0].data === "string", "pdf document part");
-assert(typeof b.system_instruction === "string" && b.generation_config.thinking_level === "minimal", "system instruction, thinking level");
+assert(typeof b.system_instruction === "string" && b.generation_config.thinking_level === "low", "system instruction, thinking level");
 assert(r.headers.get("Access-Control-Allow-Origin") === "https://x.test", "cors origin");
 
-r = await post("/profile", { file: btoa("Cook, 5 years"), media_type: "text/plain" }, { ...deps, model: "gemini-x" });
-assert(r.status === 200 && sent.at(-1).body.input[0].text.includes("<resume>") && sent.at(-1).body.model === "gemini-x", "txt as tagged text, model override");
+r = await post("/profile", { file: btoa("Cook, 5 years"), media_type: "text/plain" }, { ...deps, model: "gemini-x", thinking: { profile: "high" } });
+assert(r.status === 200 && sent.at(-1).body.input[0].text.includes("<resume>") && sent.at(-1).body.model === "gemini-x" && sent.at(-1).body.generation_config.thinking_level === "high", "txt as tagged text, model and thinking override");
 
 const ev = (id) => ({ job_id: id, scores: { skills: 1, experience: 2, seniority: 3, credentials: 4, language: 5, preferences: 6 }, reasons: ["a"], gaps: [], red_flags: [] });
 reply = { evaluations: [ev("1"), ev("2")] };
 r = await post("/match", { profile: { a: 1 }, preferences: { work_status: "needs_lmia", preferred_cities: ["Calgary"], min_salary_cad_year: 40000 }, job_ids: ["1", "2", "999"] });
 assert(r.status === 200, "match 200");
 const jobsSent = JSON.parse(sent.at(-1).body.input[0].text.match(/<jobs>\n(.*)\n<\/jobs>/s)[1]);
-assert(jobsSent.length === 2 && jobsSent[0].noc21 === "63200" && sent.at(-1).body.generation_config.thinking_level === "low", "jobs come from the database, unknown id dropped");
+assert(jobsSent.length === 2 && jobsSent[0].noc21 === "63200" && sent.at(-1).body.generation_config.thinking_level === "medium", "jobs come from the database, unknown id dropped");
 
 reply = { evaluations: [ev("1")] };
 let before = sent.length;
