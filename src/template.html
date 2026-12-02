@@ -59,7 +59,7 @@ body.scrolled .top { background: var(--white); color: var(--ink); box-shadow: 0 
 body.scrolled .top .pill-light { background: var(--soft); color: var(--ink); }
 .top .pill-light .n { display: inline-grid; place-items: center; min-width: 20px; height: 20px; padding: 0 5px; border-radius: 999px; background: var(--white); color: var(--ink); font-size: 12px; }
 body.scrolled .top .pill-light .n { background: var(--ink); color: #fff; }
-.search { display: flex; align-items: center; background: var(--white); color: var(--ink); border-radius: 999px; padding: 5px 5px 5px 6px; box-shadow: 0 2px 12px rgba(0,0,0,.12); width: min(620px, 52vw); }
+.search { display: flex; align-items: center; background: var(--white); color: var(--ink); border-radius: 999px; padding: 5px 5px 5px 6px; box-shadow: 0 2px 12px rgba(0,0,0,.12); width: min(780px, 60vw); }
 body.scrolled .search { box-shadow: 0 0 0 1px var(--line), 0 2px 10px rgba(0,0,0,.06); }
 .sf { display: grid; flex: 1 1 0; min-width: 0; padding: 4px 16px; border-radius: 999px; position: relative; }
 .sf + .sf::before { content: ""; position: absolute; left: 0; top: 22%; bottom: 22%; width: 1px; background: var(--line); }
@@ -309,6 +309,7 @@ pre.json { margin: 10px 0 0; max-height: 220px; overflow: auto; background: var(
     </a>
     <form class="search" id="search" role="search" aria-label="Buscar vagas">
       <div class="sf sf-q"><label for="s-q">Cargo</label><input id="s-q" type="search" placeholder="Cargo ou empregador" autocomplete="off"></div>
+      <div class="sf"><label for="s-area">Área</label><select id="s-area"><option value="">Qualquer área</option></select></div>
       <div class="sf"><label for="s-city">Cidade</label><select id="s-city"><option value="">Qualquer cidade</option></select></div>
       <div class="sf"><label for="s-status">Situação</label>
         <select id="s-status">
@@ -433,7 +434,42 @@ const API_URL = "__API_URL__"; // Supabase Edge Function "agents" (Gemini 4 Hydr
 const SUPA_URL = "__SUPABASE_URL__", SUPA_KEY = "__SUPABASE_KEY__"; // publishable key: read-only RPC radar_jobs()
 const LOW_WAGE = 36, PAUSE_CITIES = ["Calgary", "Edmonton"];
 const TOWNS = __TOWNS__;
-const IT_RX = /\b(software|developer|programmer|web|data|database|network|computer|information systems|cyber|devops|systems analyst)\b/i;
+const IT_RX = /\b(software|developer|programmer|web|data|database|network|computer|information systems|cyber|devops|systems analyst|help desk|user support)\b/i;
+// Work areas for the "Área" filter. First match on the title wins, so the order matters (e.g. "CNC (computer...) machinist" is
+// industry, not IT; "truck mechanic" is mechanics, not transport). Titles with no match fall back to the NOC code, then "outras".
+const AREAS = [
+  ["industria", "Indústria", /process|manufactur|machinist|\bcnc\b|fabricator|truss maker|quality control|bakery plant|industrial butcher|butcher, industrial|meat packing|millwork/i],
+  ["creche", "Creche e cuidado infantil", /child|nann|babysit|day ?care|early childhood|youth worker/i],
+  ["cuidadores", "Cuidadores e apoio domiciliar", /home support|caregiver|personal support|personal care|home[- ]care|care attendant|nurse aide|nursing services aide/i],
+  ["saude", "Saúde", /physician|psychiatrist|pediatrician|gynecolog|rheumatolog|physiotherap|pharma|medical|speech patholog|massage therap|veterinar|\bnurse\b|nursing/i],
+  ["ti", "TI e tecnologia", IT_RX],
+  ["cozinha", "Cozinha e restaurantes", /cook|chef|food|restaurant|baker|kitchen|caf[eé]|barista|catering|butcher|pizza|pastry|server|beverage/i],
+  ["agricultura", "Agricultura e paisagismo", /farm|ranch|cattle|dairy|livestock|poultry|apiar|greenhouse|nursery|harvest|landscap|arborist|tree service|agricultur|chicken catcher/i],
+  ["beleza", "Beleza e bem-estar", /nail|salon|barber|hair|\bspa\b|esthetic|tattoo|fitness|grooming/i],
+  ["hotelaria", "Hotelaria e limpeza", /hotel|motel|hostel|accommodation|front desk|room attendant|rooms manager|housekeep|clean|laundry|campground|tour guide|travel/i],
+  ["educacao", "Educação", /teacher|school|student|instructor|tutor/i],
+  ["escritorio", "Escritório e finanças", /office|administrat|bookkeep|account|financ|treasury|human resources|recruit|marketing|business development|paralegal|procurement|file manager|chief operating|operational planning|operations (supervisor|manager)/i],
+  ["mecanica", "Mecânica e manutenção", /mechanic|automotive|auto body|automobile|lubrication|tire changer|parts (technician|service)|maintenance|technician|technologist|repair|machine fitter/i],
+  ["construcao", "Construção e ofícios", /carpent|construct|framer|drywall|concrete|cement|paint|electrician|plumb|weld|siding|roof|shingl|mason|insulat|cabinetmak|tile|plaster|stucco|renovat|glazier|brick|iron|floor|countertop|window|door|duct|eavestrough|clad|lather|granite|marble|pipelayer|excavator|dozer|equipment operator|earth-boring|steel|firestop|installer|estimator|trades helper|labourer|\bsign\b/i],
+  ["transporte", "Transporte e logística", /truck|driver|chauffeur|logistic|shipping|warehouse|delivery|transport|distribution/i],
+  ["varejo", "Varejo e vendas", /retail|store|cashier|sales|clerk|shop|produce|liquor|customer service|buyer|jewel|carwash|wholesale/i]
+];
+const AREA_LABEL = Object.fromEntries([...AREAS.map(([k, l]) => [k, l]), ["outras", "Outras áreas"]]);
+function areaFromNoc(n) { // NOC 2021: first digit is the broad occupational category
+  if (!n) return "outras";
+  if (/^(4220|4410[0-9]?$)/.test(n)) return n === "44101" ? "cuidadores" : "creche";
+  if (/^(212|2222)/.test(n)) return "ti";
+  if (/^(6220|6320|6520|6002|6003)/.test(n)) return "cozinha";
+  if (/^733/.test(n)) return "transporte";
+  if (/^(724|7230|7231)/.test(n)) return "mecanica";
+  return { "0": "escritorio", "1": "escritorio", "3": "saude", "4": "educacao", "6": "varejo", "7": "construcao", "8": "agricultura", "9": "industria" }[n[0]] || "outras";
+}
+const areaCache = new Map();
+function areaOf(j) {
+  const key = j.t + "|" + (j.n || "");
+  if (!areaCache.has(key)) { const hit = AREAS.find(([, , rx]) => rx.test(j.t)); areaCache.set(key, hit ? hit[0] : areaFromNoc(j.n)); }
+  return areaCache.get(key);
+}
 const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const $ = (s, el = document) => el.querySelector(s);
 const esc = (t) => String(t ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -523,7 +559,7 @@ function noteFor(j) {
 /* ---------- state ---------- */
 let savedStore = [];
 try { savedStore = JSON.parse(localStorage.getItem("radar-saved") || "[]"); } catch (e) { savedStore = []; }
-const state = { status: "needs_lmia", q: "", city: "", sort: "sig", chips: new Set(), row: -1, shown: 24, saved: new Set(savedStore.filter((id) => BY_ID.has(id))) };
+const state = { status: "needs_lmia", q: "", area: "", city: "", sort: "sig", chips: new Set(), row: -1, shown: 24, saved: new Set(savedStore.filter((id) => BY_ID.has(id))) };
 const persist = () => { try { localStorage.setItem("radar-saved", JSON.stringify([...state.saved])); } catch (e) { /* storage unavailable: keep in memory */ } };
 const scoreOf = (j) => eligibility(j, state.status).score;
 const bySignal = (a, b) => scoreOf(b) - scoreOf(a) || hourly(b) - hourly(a);
@@ -548,11 +584,11 @@ const ROWS = [
   ["Pagam acima da mediana de Alberta", (j) => hourly(j) >= LOW_WAGE],
   ["Nas Montanhas Rochosas", (j) => regionOf(j.c) === "rockies"],
   ["No norte de Alberta", (j) => regionOf(j.c) === "north"],
-  ["Cozinha e restaurantes", (j) => /cook|chef|food|restaurant|baker|kitchen|cafe|barista/i.test(j.t)],
-  ["Obras e ofícios", (j) => /carpenter|construction|framer|drywall|concrete|painter|electrician|plumber|welder|siding|roofer|labourer|mason|millwright|mechanic|technician/i.test(j.t)],
-  ["Cuidado de crianças e idosos", (j) => /child|caregiver|nanny|home support|care provider|personal support/i.test(j.t)],
-  ["Na estrada", (j) => /truck|driver/i.test(j.t)],
-  ["Tecnologia", (j) => IT_RX.test(j.t)]
+  ["Cozinha e restaurantes", (j) => areaOf(j) === "cozinha"],
+  ["Obras e ofícios", (j) => areaOf(j) === "construcao"],
+  ["Cuidado de crianças e idosos", (j) => ["creche", "cuidadores"].includes(areaOf(j))],
+  ["Na estrada", (j) => areaOf(j) === "transporte"],
+  ["Tecnologia", (j) => areaOf(j) === "ti"]
 ];
 function renderRows() {
   $("#rows").innerHTML = ROWS.map(([title, fn], i) => {
@@ -576,14 +612,14 @@ const STATUS_HINT = {
 };
 function filtered() {
   const q = state.q.toLowerCase(), c = state.chips, rowFn = state.row >= 0 ? ROWS[state.row][1] : null;
-  return JOBS.filter((j) => (!q || (j.t + " " + j.e).toLowerCase().includes(q)) && (!state.city || j.c === state.city)
+  return JOBS.filter((j) => (!q || (j.t + " " + j.e).toLowerCase().includes(q)) && (!state.city || j.c === state.city) && (!state.area || areaOf(j) === state.area)
     && (!rowFn || rowFn(j)) && (!c.has("hist") || j.hp) && (!c.has("above") || hourly(j) >= LOW_WAGE)
     && (!c.has("nopause") || !isPause(j)) && (!c.has("saved") || state.saved.has(j.id)));
 }
 function renderGrid() {
   const list = filtered();
   list.sort(state.sort === "pay" ? (a, b) => hourly(b) - hourly(a) : state.sort === "new" ? (a, b) => daysSince(a.d) - daysSince(b.d) : bySignal);
-  $("#count").textContent = `${nf.format(list.length)} ${list.length === 1 ? "vaga" : "vagas"}${state.city ? " em " + state.city : ""}${state.q ? ` para “${state.q}”` : ""}`;
+  $("#count").textContent = `${nf.format(list.length)} ${list.length === 1 ? "vaga" : "vagas"}${state.area ? " de " + AREA_LABEL[state.area] : ""}${state.city ? " em " + state.city : ""}${state.q ? ` para “${state.q}”` : ""}`;
   $("#hint").textContent = STATUS_HINT[state.status];
   $("#row-chip").innerHTML = state.row >= 0 ? `<button class="chip x" type="button" aria-pressed="true" id="row-clear" aria-label="Remover filtro ${esc(ROWS[state.row][0])}">${esc(ROWS[state.row][0])}</button>` : "";
   if (!list.length) {
@@ -598,8 +634,8 @@ function renderGrid() {
   $("#more").hidden = shown >= list.length;
 }
 function resetFilters() {
-  Object.assign(state, { q: "", city: "", row: -1, shown: 24 }); state.chips.clear();
-  $("#s-q").value = ""; $("#s-city").value = "";
+  Object.assign(state, { q: "", area: "", city: "", row: -1, shown: 24 }); state.chips.clear();
+  $("#s-q").value = ""; $("#s-area").value = ""; $("#s-city").value = "";
   document.querySelectorAll("[data-chip]").forEach((b) => b.setAttribute("aria-pressed", "false"));
   syncSavedBtn(); renderGrid();
 }
@@ -677,7 +713,8 @@ document.addEventListener("click", (e) => {
   if (t.dataset.close !== undefined) { t.closest("dialog").close(); return; }
 });
 document.querySelectorAll("dialog").forEach((d) => d.addEventListener("click", (e) => { if (e.target === d) d.close(); }));
-$("#search").addEventListener("submit", (e) => { e.preventDefault(); state.q = $("#s-q").value.trim(); state.city = $("#s-city").value; state.shown = 24; renderGrid(); goGrid(); });
+$("#search").addEventListener("submit", (e) => { e.preventDefault(); state.q = $("#s-q").value.trim(); state.area = $("#s-area").value; state.city = $("#s-city").value; state.shown = 24; renderGrid(); goGrid(); });
+$("#s-area").addEventListener("change", () => { state.area = $("#s-area").value; state.shown = 24; renderGrid(); });
 $("#s-status").addEventListener("change", () => { state.status = $("#s-status").value; renderRows(); renderGrid(); if ($("#cv-out").innerHTML) renderMatches(); });
 $("#s-city").addEventListener("change", () => { state.city = $("#s-city").value; state.shown = 24; renderGrid(); });
 $("#sort").addEventListener("change", () => { state.sort = $("#sort").value; state.shown = 24; renderGrid(); });
@@ -845,10 +882,15 @@ function paintStats(when) {
   $("#s-city").innerHTML = `<option value="">Qualquer cidade</option>` + Object.entries(byCity).sort((a, b) => b[1] - a[1]).map(([c, n]) => `<option value="${esc(c)}">${esc(c)} (${n})</option>`).join("");
   $("#s-city").value = byCity[keep] ? keep : "";
   if (!byCity[keep]) state.city = "";
+  const byArea = {}; JOBS.forEach((j) => { const a = areaOf(j); byArea[a] = (byArea[a] || 0) + 1; });
+  const keepA = $("#s-area").value;
+  $("#s-area").innerHTML = `<option value="">Qualquer área</option>` + Object.entries(byArea).sort((a, b) => (a[0] === "outras") - (b[0] === "outras") || b[1] - a[1]).map(([k, n]) => `<option value="${k}">${esc(AREA_LABEL[k])} (${n})</option>`).join("");
+  $("#s-area").value = byArea[keepA] ? keepA : "";
+  if (!byArea[keepA]) state.area = "";
   $("#hero-sub").textContent = `${nf.format(JOBS.length)} vagas com LMIA tiradas do Job Bank, ${when}, ordenadas pela sua situação de imigração.`;
   $("#f1").textContent = `Cada vaga abre o anúncio oficial do governo do Canadá. Lista ${when}.`;
   $("#foot-date").textContent = `Protótipo. Vagas ${when}.`;
-  const matched = JOBS.filter((j) => j.hp).length, itCount = JOBS.filter((j) => IT_RX.test(j.t)).length;
+  const matched = JOBS.filter((j) => j.hp).length, itCount = byArea.ti || 0;
   $("#f2").innerHTML = `Cruzamos cada empregador com 4.401 LMIAs aprovadas em Alberta entre jul/2025 e jun/2026. <b>${nf.format(matched)} vagas</b> são de empregadores já aprovados.`;
   const occ = {}; JOBS.forEach((j) => { occ[j.t] = (occ[j.t] || 0) + 1; });
   const top3 = Object.entries(occ).sort((a, b) => b[1] - a[1]).slice(0, 3);
