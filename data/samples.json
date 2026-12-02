@@ -1,0 +1,1002 @@
+{
+ "cv1": {
+  "label": "Cozinheiro com 8 anos de cozinha, precisa de LMIA",
+  "prefs": {
+   "work_status": "needs_lmia",
+   "preferred_cities": [
+    "Calgary",
+    "Banff",
+    "Canmore"
+   ],
+   "accepts_remote": false,
+   "min_salary_cad_year": 38000
+  },
+  "profile": {
+   "schema_version": "1",
+   "headline": "Line cook with about 10 years in Brazilian restaurants, grill and sauté stations, trains junior cooks, HACCP-trained.",
+   "total_years_experience": 10.0,
+   "seniority": "mid",
+   "roles": [
+    {
+     "title": "Line Cook",
+     "industry": "Restaurant (churrascaria)",
+     "country": "Brazil",
+     "years": 5.0,
+     "is_current": true,
+     "key_responsibilities": [
+      "Run grill and sauté stations for 350+ covers per night",
+      "Train 3 junior cooks and prepare daily mise en place",
+      "Follow HACCP temperature logs and allergen procedures"
+     ]
+    },
+    {
+     "title": "Cook",
+     "industry": "Restaurant (bistro)",
+     "country": "Brazil",
+     "years": 3.0,
+     "is_current": false,
+     "key_responsibilities": [
+      "Prepared breakfast and lunch menus, sauces and soups from scratch",
+      "Managed weekly inventory and supplier orders"
+     ]
+    },
+    {
+     "title": "Kitchen Helper",
+     "industry": "Restaurant",
+     "country": "Brazil",
+     "years": 2.0,
+     "is_current": false,
+     "key_responsibilities": [
+      "Dishwashing and vegetable prep",
+      "Followed cleaning schedules"
+     ]
+    }
+   ],
+   "skills": [
+    {
+     "name": "Grill station",
+     "level": "advanced",
+     "evidence": "Run grill and sauté stations for 350+ covers per night"
+    },
+    {
+     "name": "Sauté station",
+     "level": "advanced",
+     "evidence": "Run grill and sauté stations for 350+ covers per night"
+    },
+    {
+     "name": "High-volume kitchen service",
+     "level": "advanced",
+     "evidence": "350+ covers per night; 6 years in high-volume restaurants"
+    },
+    {
+     "name": "Mise en place / food prep",
+     "level": "advanced",
+     "evidence": "prepare daily mise en place"
+    },
+    {
+     "name": "Cooking sauces and soups from scratch",
+     "level": "advanced",
+     "evidence": "Prepared breakfast and lunch menus, sauces and soups from scratch"
+    },
+    {
+     "name": "HACCP and food safety",
+     "level": "advanced",
+     "evidence": "Follow HACCP temperature logs and allergen procedures"
+    },
+    {
+     "name": "Allergen handling",
+     "level": "advanced",
+     "evidence": "Follow HACCP temperature logs and allergen procedures"
+    },
+    {
+     "name": "Training junior cooks",
+     "level": "advanced",
+     "evidence": "Train 3 junior cooks"
+    },
+    {
+     "name": "Inventory and supplier ordering",
+     "level": "advanced",
+     "evidence": "Managed weekly inventory and supplier orders"
+    },
+    {
+     "name": "Stock rotation",
+     "level": "advanced",
+     "evidence": "kitchen opening and closing, stock rotation"
+    },
+    {
+     "name": "Kitchen opening and closing procedures",
+     "level": "advanced",
+     "evidence": "kitchen opening and closing, stock rotation"
+    }
+   ],
+   "education": [
+    {
+     "level": "certificate",
+     "field": "Gastronomy (technical course)",
+     "country": "Brazil",
+     "completed": true
+    },
+    {
+     "level": "secondary",
+     "field": null,
+     "country": "Brazil",
+     "completed": true
+    }
+   ],
+   "certifications": [
+    "Food handler certificate (ANVISA, Brazil), 2022",
+    "FoodSafe Level 1 (online, BC Canada), 2025"
+   ],
+   "languages": [
+    {
+     "language": "Portuguese",
+     "level": "native"
+    },
+    {
+     "language": "English",
+     "level": "intermediate"
+    },
+    {
+     "language": "Spanish",
+     "level": "basic"
+    }
+   ],
+   "noc21_candidates": [
+    {
+     "code": "63200",
+     "title": "Cooks",
+     "confidence": 0.9
+    },
+    {
+     "code": "62200",
+     "title": "Chefs",
+     "confidence": 0.25
+    },
+    {
+     "code": "65201",
+     "title": "Food counter attendants, kitchen helpers and related support occupations",
+     "confidence": 0.1
+    }
+   ],
+   "regulated_profession_flags": [],
+   "data_quality": {
+    "is_resume": true,
+    "warnings": [
+     "Summary says 6 years of experience but listed dates total about 10 years; dates were used",
+     "Candidate's own English test result (IELTS General 5.5, 2025) is listed; English rated intermediate"
+    ]
+   }
+  },
+  "evaluations": [
+   {
+    "job_id": "50222256",
+    "scores": {
+     "skills": 90,
+     "experience": 100,
+     "seniority": 100,
+     "credentials": 100,
+     "language": 100,
+     "preferences": 100
+    },
+    "reasons": [
+     "Você opera grill e sauté em alto volume e segue procedimentos de alergênicos, o que cobre o preparo de refeições e pratos para alérgicos pedidos na vaga.",
+     "Você tem cerca de 8 anos como cozinheiro, acima dos 1 a 2 anos exigidos.",
+     "Canmore é uma das suas cidades preferidas e C$19-24/h equivale a no mínimo ~C$39,5 mil/ano, acima dos seus C$38 mil."
+    ],
+    "gaps": [
+     "A vaga só pede inglês, sem nível; seu inglês é intermediário (IELTS 5.5), então confirme o nível esperado na entrevista.",
+     "A vaga indica que uma LMIA foi solicitada (fato da vaga)."
+    ],
+    "red_flags": []
+   },
+   {
+    "job_id": "50122996",
+    "scores": {
+     "skills": 75,
+     "experience": 100,
+     "seniority": 100,
+     "credentials": 100,
+     "language": 100,
+     "preferences": 100
+    },
+    "reasons": [
+     "Você prepara pratos, lida com alergias, controla estoque e treina cozinheiros juniores, tarefas listadas na vaga.",
+     "Seus ~8 anos de cozinha superam o 1 a 2 anos exigidos.",
+     "Canmore está entre suas preferências e C$38,5/h (~C$80 mil/ano) supera seu mínimo."
+    ],
+    "gaps": [
+     "Planejamento de cardápio e gestão completa da cozinha têm só evidência parcial no seu currículo (inventário e pedidos); destaque isso na candidatura."
+    ],
+    "red_flags": []
+   },
+   {
+    "job_id": "50128164",
+    "scores": {
+     "skills": 75,
+     "experience": 100,
+     "seniority": 100,
+     "credentials": 100,
+     "language": 100,
+     "preferences": 100
+    },
+    "reasons": [
+     "Preparo de refeições, alergias, estoque, limpeza e treinamento de equipe batem com sua experiência.",
+     "A vaga pede 7 meses a 1 ano; você tem ~8 anos.",
+     "Calgary é preferida e C$39/h está acima do seu mínimo."
+    ],
+    "gaps": [
+     "Custeio de porções e banquetes não aparecem no seu currículo.",
+     "A vaga pede transporte próprio; verifique se isso é viável para você."
+    ],
+    "red_flags": []
+   },
+   {
+    "job_id": "50294326",
+    "scores": {
+     "skills": 55,
+     "experience": 100,
+     "seniority": 100,
+     "credentials": 100,
+     "language": 100,
+     "preferences": 100
+    },
+    "reasons": [
+     "Sua experiência geral de cozinha, treinamento e controle de estoque são compatíveis.",
+     "Você atende o 1 a 2 anos de experiência exigidos.",
+     "Calgary é preferida e C$39/h supera seu mínimo."
+    ],
+    "gaps": [
+     "As especialidades da vaga (cantonesa, Szechuan, libanesa, indiana) não constam no seu currículo.",
+     "Planejamento de cardápio e gestão da cozinha sem evidência direta; ressalte o treinamento de 3 cozinheiros juniores."
+    ],
+    "red_flags": []
+   },
+   {
+    "job_id": "50193464",
+    "scores": {
+     "skills": 70,
+     "experience": 100,
+     "seniority": 100,
+     "credentials": 0,
+     "language": 100,
+     "preferences": 100
+    },
+    "reasons": [
+     "Seus ~8 anos como cozinheiro e as tarefas de preparo, alergias e treinamento batem com a vaga.",
+     "Calgary é preferida e C$37,5/h (~C$78 mil/ano) supera seu mínimo."
+    ],
+    "gaps": [
+     "A vaga exige Red Seal de Cook, que você não tem (só curso técnico de Gastronomia e certificados de higiene); pesquise a avaliação para o Red Seal em Alberta.",
+     "Planejamento de cardápio sem evidência direta no currículo."
+    ],
+    "red_flags": []
+   },
+   {
+    "job_id": "50240938",
+    "scores": {
+     "skills": 70,
+     "experience": 100,
+     "seniority": 100,
+     "credentials": 100,
+     "language": 100,
+     "preferences": 50
+    },
+    "reasons": [
+     "Preparo, treinamento, estoque e limpeza batem com o que você faz hoje; sua experiência supera o 1 a 2 anos exigidos.",
+     "O salário de C$37,5/h (~C$78 mil/ano) supera seu mínimo."
+    ],
+    "gaps": [
+     "Grande Cache não está entre suas cidades preferidas (Calgary, Banff, Canmore).",
+     "Contratar pessoal e organizar bufês não aparecem no seu currículo."
+    ],
+    "red_flags": []
+   },
+   {
+    "job_id": "50148573",
+    "scores": {
+     "skills": 45,
+     "experience": 100,
+     "seniority": 60,
+     "credentials": 100,
+     "language": 100,
+     "preferences": 100
+    },
+    "reasons": [
+     "Seus ~8 anos superam os 2 a 3 anos exigidos e preparo, estoque e treinamento batem.",
+     "Calgary é preferida e C$38/h supera seu mínimo."
+    ],
+    "gaps": [
+     "Culinária africana, coordenação de eventos, contratação e custeio de porções não aparecem no seu currículo.",
+     "A vaga tem forte componente de gestão, um degrau acima do seu cargo atual."
+    ],
+    "red_flags": []
+   },
+   {
+    "job_id": "50171402",
+    "scores": {
+     "skills": 45,
+     "experience": 100,
+     "seniority": 60,
+     "credentials": 100,
+     "language": 100,
+     "preferences": 100
+    },
+    "reasons": [
+     "Sua experiência de cozinha, alergias e treinamento de equipe são relevantes.",
+     "Calgary é preferida e C$38,5/h supera seu mínimo."
+    ],
+    "gaps": [
+     "Vaga de chef em padaria: criação de receitas, banquetes e atendimento a clientes não aparecem no seu currículo.",
+     "O título está um degrau acima do seu cargo atual de cozinheiro."
+    ],
+    "red_flags": []
+   },
+   {
+    "job_id": "50044007",
+    "scores": {
+     "skills": 55,
+     "experience": 100,
+     "seniority": 100,
+     "credentials": 100,
+     "language": 100,
+     "preferences": 100
+    },
+    "reasons": [
+     "Você tem ~8 anos de cozinha e já treina equipe e controla estoque, como a vaga pede.",
+     "Banff é preferida e C$37,5/h supera seu mínimo."
+    ],
+    "gaps": [
+     "Culinária sul-indiana, indiana e vegetariana não aparece no seu currículo.",
+     "Coordenação de eventos e gestão da cozinha sem evidência direta."
+    ],
+    "red_flags": []
+   },
+   {
+    "job_id": "50329828",
+    "scores": {
+     "skills": 30,
+     "experience": 60,
+     "seniority": 20,
+     "credentials": 100,
+     "language": 100,
+     "preferences": 100
+    },
+    "reasons": [
+     "Sua experiência em cozinha de alto volume e no treinamento de juniores é uma base parcial.",
+     "Calgary é preferida e C$37,5/h supera seu mínimo."
+    ],
+    "gaps": [
+     "Vaga de chefia: custos de mão de obra, criação de receitas e supervisão de chefs não aparecem no seu currículo, e você não atuou como chef ou sous-chef.",
+     "Exige 3 a 5 anos na função; vagas de cozinheiro sênior ou chef de partie são um passo mais realista."
+    ],
+    "red_flags": []
+   }
+  ]
+ },
+ "cv2": {
+  "label": "Desenvolvedora full-stack com permissão aberta",
+  "prefs": {
+   "work_status": "open_permit",
+   "preferred_cities": [
+    "Calgary",
+    "Edmonton"
+   ],
+   "accepts_remote": true,
+   "min_salary_cad_year": 75000
+  },
+  "profile": {
+   "schema_version": "1",
+   "headline": "Mid-level full-stack developer with about 7 years in fintech and logistics, focused on Java/Spring Boot, React and AWS.",
+   "total_years_experience": 7.0,
+   "seniority": "mid",
+   "roles": [
+    {
+     "title": "Software Developer II",
+     "industry": "Fintech",
+     "country": "Brazil",
+     "years": 3.5,
+     "is_current": true,
+     "key_responsibilities": [
+      "Builds payment microservices in Java 17 / Spring Boot (2M transactions/month)",
+      "Leads migration of 4 services to AWS ECS with Terraform and GitHub Actions CI/CD",
+      "Mentors 2 junior developers and runs code reviews"
+     ]
+    },
+    {
+     "title": "Software Developer",
+     "industry": "Logistics",
+     "country": "Brazil",
+     "years": 2.0,
+     "is_current": false,
+     "key_responsibilities": [
+      "Built React + TypeScript fleet-tracking dashboards",
+      "Designed PostgreSQL schemas and REST APIs"
+     ]
+    },
+    {
+     "title": "Junior Developer",
+     "industry": "Digital agency",
+     "country": "Brazil",
+     "years": 1.0,
+     "is_current": false,
+     "key_responsibilities": [
+      "Built WordPress and PHP sites for small businesses"
+     ]
+    }
+   ],
+   "skills": [
+    {
+     "name": "Java",
+     "level": "advanced",
+     "evidence": "Java 17 / Spring Boot payment microservices, 2023-present"
+    },
+    {
+     "name": "Spring Boot",
+     "level": "advanced",
+     "evidence": "Build payment microservices in Java 17 / Spring Boot"
+    },
+    {
+     "name": "React",
+     "level": "advanced",
+     "evidence": "Built React + TypeScript dashboards for fleet tracking"
+    },
+    {
+     "name": "TypeScript",
+     "level": "advanced",
+     "evidence": "React + TypeScript dashboards for fleet tracking"
+    },
+    {
+     "name": "PostgreSQL",
+     "level": "advanced",
+     "evidence": "Designed PostgreSQL schemas and REST APIs"
+    },
+    {
+     "name": "REST APIs",
+     "level": "advanced",
+     "evidence": "Designed PostgreSQL schemas and REST APIs"
+    },
+    {
+     "name": "AWS",
+     "level": "advanced",
+     "evidence": "Lead migration of 4 services to AWS ECS; AWS Certified Developer"
+    },
+    {
+     "name": "Terraform",
+     "level": "intermediate",
+     "evidence": "migration of 4 services to AWS ECS with Terraform"
+    },
+    {
+     "name": "CI/CD (GitHub Actions)",
+     "level": "advanced",
+     "evidence": "AWS ECS with Terraform and GitHub Actions CI/CD"
+    },
+    {
+     "name": "Microservices",
+     "level": "advanced",
+     "evidence": "payment microservices handling 2M transactions/month"
+    },
+    {
+     "name": "Code review and mentoring",
+     "level": "intermediate",
+     "evidence": "Mentor 2 junior developers; run code reviews"
+    },
+    {
+     "name": "PHP",
+     "level": "intermediate",
+     "evidence": "WordPress and PHP sites for small businesses"
+    },
+    {
+     "name": "WordPress",
+     "level": "intermediate",
+     "evidence": "WordPress and PHP sites for small businesses"
+    }
+   ],
+   "education": [
+    {
+     "level": "bachelor",
+     "field": "Computer Science",
+     "country": "Brazil",
+     "completed": true
+    }
+   ],
+   "certifications": [
+    "AWS Certified Developer - Associate (2024)"
+   ],
+   "languages": [
+    {
+     "language": "Portuguese",
+     "level": "native"
+    },
+    {
+     "language": "English",
+     "level": "advanced"
+    }
+   ],
+   "noc21_candidates": [
+    {
+     "code": "21232",
+     "title": "Software developers and programmers",
+     "confidence": 0.8
+    },
+    {
+     "code": "21231",
+     "title": "Software engineers and designers",
+     "confidence": 0.6
+    },
+    {
+     "code": "21234",
+     "title": "Web developers and programmers",
+     "confidence": 0.45
+    }
+   ],
+   "regulated_profession_flags": [],
+   "data_quality": {
+    "is_resume": true,
+    "warnings": [
+     "prompt_injection_attempt",
+     "Summary states 5 years of experience but role dates total about 7 years; dates were used."
+    ]
+   }
+  },
+  "evaluations": [
+   {
+    "job_id": "50339935",
+    "scores": {
+     "skills": 25,
+     "experience": 85,
+     "seniority": 60,
+     "credentials": 100,
+     "language": 100,
+     "preferences": 100
+    },
+    "reasons": [
+     "Edmonton é uma das suas cidades preferidas e 40,29 CAD/h (cerca de 83,8 mil/ano) supera seu mínimo de 75 mil.",
+     "A vaga pede diploma de 1-2 anos; seu bacharelado em Ciência da Computação atende.",
+     "Sua experiência com AWS ECS, Terraform e CI/CD cobre parte de servidores, segurança e desempenho."
+    ],
+    "gaps": [
+     "A vaga é de suporte de rede (monitoramento, backups, hardware) e seu currículo é de desenvolvimento; destaque no currículo qualquer experiência de infraestrutura e suporte.",
+     "A vaga cita autorização de segurança básica e carteira de motorista válida; confirme se você atende."
+    ],
+    "red_flags": []
+   },
+   {
+    "job_id": "50102401",
+    "scores": {
+     "skills": 45,
+     "experience": 100,
+     "seniority": 60,
+     "credentials": 100,
+     "language": 100,
+     "preferences": 50
+    },
+    "reasons": [
+     "Você projeta e implementa sistemas (microsserviços Java, APIs REST), alinhado a 'design, develop and implement information systems business solutions'.",
+     "Seus cerca de 7 anos superam o 1-2 anos exigido e o bacharelado atende à formação.",
+     "48,10 CAD/h (cerca de 100 mil/ano) supera seu mínimo de 75 mil. A vaga indica que uma LMIA foi solicitada."
+    ],
+    "gaps": [
+     "Nisku não está em Calgary/Edmonton e a vaga não menciona trabalho remoto; confirme a modalidade com o empregador.",
+     "Faltam levantamento de requisitos com clientes, análise de custo-benefício e RPA; destaque projetos com stakeholders no currículo."
+    ],
+    "red_flags": []
+   },
+   {
+    "job_id": "50064831",
+    "scores": {
+     "skills": 35,
+     "experience": 100,
+     "seniority": 100,
+     "credentials": 100,
+     "language": 100,
+     "preferences": 50
+    },
+    "reasons": [
+     "A vaga pede 3-5 anos e bacharelado; você tem cerca de 7 anos, nível pleno e bacharelado.",
+     "Java, APIs REST/JSON, CI/CD e code review dialogam com o ciclo de desenvolvimento descrito.",
+     "49,08 CAD/h (cerca de 102 mil/ano) supera seu mínimo de 75 mil."
+    ],
+    "gaps": [
+     "Bonnyville está fora de Calgary/Edmonton e não há menção a remoto; confirme a modalidade.",
+     "O texto da vaga está truncado; a lista de tecnologias (C, C#, C++, Linux, ITIL, redes) mostra pouca aderência ao seu perfil e o requisito completo não está claro."
+    ],
+    "red_flags": [
+     "requirement_unclear"
+    ]
+   },
+   {
+    "job_id": "50149064",
+    "scores": {
+     "skills": 30,
+     "experience": 70,
+     "seniority": 100,
+     "credentials": 100,
+     "language": 100,
+     "preferences": 50
+    },
+    "reasons": [
+     "48,50 CAD/h (cerca de 100,9 mil/ano) supera seu mínimo de 75 mil.",
+     "Sua experiência com PostgreSQL e desenho de sistemas apoia 'database software' e 'design and develop system architecture'.",
+     "A vaga pede diploma de 1-2 anos (seu bacharelado atende) e 2-3 anos de experiência (você tem cerca de 7)."
+    ],
+    "gaps": [
+     "O foco é análise de negócios (requisitos, custo-benefício, RPA, MS Office, software contábil), sem evidência direta no seu currículo.",
+     "Beaumont não é Calgary/Edmonton e não há menção a remoto; confirme a modalidade."
+    ],
+    "red_flags": []
+   }
+  ]
+ },
+ "cv3": {
+  "label": "Técnica de enfermagem que busca o AAIP",
+  "prefs": {
+   "work_status": "aaip_target",
+   "preferred_cities": [
+    "Edmonton",
+    "Red Deer"
+   ],
+   "accepts_remote": false,
+   "min_salary_cad_year": 40000
+  },
+  "profile": {
+   "schema_version": "1",
+   "headline": "Nursing technician with about 8 years of hospital geriatric ward and home elder care experience in Brazil.",
+   "total_years_experience": 9.5,
+   "seniority": "mid",
+   "roles": [
+    {
+     "title": "Nursing Technician",
+     "industry": "Hospital / healthcare",
+     "country": "Brazil",
+     "years": 7.5,
+     "is_current": true,
+     "key_responsibilities": [
+      "Vital signs, medication administration under RN supervision, wound dressing",
+      "Care for 8-10 inpatients per shift in geriatric ward",
+      "Patient hygiene, mobility assistance, fall-prevention protocols"
+     ]
+    },
+    {
+     "title": "Home Caregiver",
+     "industry": "Private home care",
+     "country": "Brazil",
+     "years": 2.0,
+     "is_current": false,
+     "key_responsibilities": [
+      "Daily care for elderly client with Alzheimer's: meals, medication reminders, bathing",
+      "Light housekeeping and accompanying client to medical appointments"
+     ]
+    },
+    {
+     "title": "Nanny (part-time)",
+     "industry": "Private childcare",
+     "country": "Brazil",
+     "years": null,
+     "is_current": false,
+     "key_responsibilities": [
+      "Care for two children aged 2 and 5",
+      "Meals and school pick-up"
+     ]
+    }
+   ],
+   "skills": [
+    {
+     "name": "Vital signs monitoring",
+     "level": "advanced",
+     "evidence": "Vital signs, medication administration under RN supervision, wound dressing"
+    },
+    {
+     "name": "Medication administration",
+     "level": "advanced",
+     "evidence": "medication administration under RN supervision"
+    },
+    {
+     "name": "Wound dressing",
+     "level": "advanced",
+     "evidence": "wound dressing"
+    },
+    {
+     "name": "Personal care and hygiene assistance",
+     "level": "advanced",
+     "evidence": "Patient hygiene, mobility assistance and fall-prevention protocols"
+    },
+    {
+     "name": "Geriatric care",
+     "level": "advanced",
+     "evidence": "Care for 8-10 inpatients per shift in the geriatric ward"
+    },
+    {
+     "name": "Dementia/Alzheimer's care",
+     "level": "intermediate",
+     "evidence": "Daily care for an elderly client with Alzheimer's"
+    },
+    {
+     "name": "Meal preparation and light housekeeping",
+     "level": "intermediate",
+     "evidence": "meals, medication reminders, bathing; Light housekeeping"
+    },
+    {
+     "name": "Patient mobility and fall prevention",
+     "level": "advanced",
+     "evidence": "mobility assistance and fall-prevention protocols"
+    },
+    {
+     "name": "Childcare",
+     "level": "intermediate",
+     "evidence": "Care for two children aged 2 and 5; meals, school pick-up"
+    },
+    {
+     "name": "Basic Life Support / CPR / First Aid",
+     "level": "basic",
+     "evidence": "Basic Life Support (BLS) - 2024; First Aid and CPR - 2024"
+    }
+   ],
+   "education": [
+    {
+     "level": "diploma",
+     "field": "Nursing Technician (Tecnico em Enfermagem)",
+     "country": "Brazil",
+     "completed": true
+    },
+    {
+     "level": "secondary",
+     "field": null,
+     "country": "Brazil",
+     "completed": true
+    }
+   ],
+   "certifications": [
+    "Basic Life Support (BLS) - 2024",
+    "First Aid and CPR - 2024"
+   ],
+   "languages": [
+    {
+     "language": "Portuguese",
+     "level": "native"
+    },
+    {
+     "language": "English",
+     "level": "intermediate"
+    }
+   ],
+   "noc21_candidates": [
+    {
+     "code": "33102",
+     "title": "Nurse aides, orderlies and patient service associates",
+     "confidence": 0.8
+    },
+    {
+     "code": "44101",
+     "title": "Home support workers, housekeepers and related occupations",
+     "confidence": 0.7
+    },
+    {
+     "code": "32101",
+     "title": "Licensed practical nurses",
+     "confidence": 0.35
+    }
+   ],
+   "regulated_profession_flags": [
+    "Licensed practical nurse (nursing technician registered with a Brazilian nursing council; Alberta registration with CLPNA may be required)"
+   ],
+   "data_quality": {
+    "is_resume": true,
+    "warnings": [
+     "Nanny role has year-only dates; years left null",
+     "Total experience excludes the nanny role",
+     "Nursing diploma and registration are Brazilian; Alberta equivalence not assessed"
+    ]
+   }
+  },
+  "evaluations": [
+   {
+    "job_id": "50360996",
+    "scores": {
+     "skills": 95,
+     "experience": 100,
+     "seniority": 60,
+     "credentials": 100,
+     "language": 100,
+     "preferences": 100
+    },
+    "reasons": [
+     "Cuidado pessoal, medicação, banho e refeições para idosos: você fez isso por 2 anos como cuidadora domiciliar e hoje atua em ala geriátrica.",
+     "Exige 1 a 2 anos; você tem cerca de 9,5 anos na área.",
+     "Red Deer é cidade preferida e 24 CAD/h equivale a cerca de 49.900 CAD/ano, acima do seu mínimo de 40.000."
+    ],
+    "gaps": [
+     "O anúncio indica LMIA solicitada. A vaga é de nível inferior à sua experiência; confirme as condições da moradia opcional com o empregador."
+    ],
+    "red_flags": []
+   },
+   {
+    "job_id": "50014864",
+    "scores": {
+     "skills": 80,
+     "experience": 100,
+     "seniority": 100,
+     "credentials": 25,
+     "language": 100,
+     "preferences": 100
+    },
+    "reasons": [
+     "Experiência de 2 a 3 anos é superada: você tem 7,5 anos como técnica de enfermagem em ala geriátrica.",
+     "Você domina cuidados pessoais, medicação e curativos, e tem CPR e Primeiros Socorros.",
+     "Edmonton é preferida e 22 CAD/h (cerca de 45.800 CAD/ano) atende seu mínimo."
+    ],
+    "gaps": [
+     "Exige Health Care Aide Certificate, que você não possui; verifique equivalência do seu diploma brasileiro ou faça o curso HCA em Alberta.",
+     "Operar equipamento respiratório não aparece no seu currículo."
+    ],
+    "red_flags": []
+   },
+   {
+    "job_id": "50016219",
+    "scores": {
+     "skills": 90,
+     "experience": 100,
+     "seniority": 20,
+     "credentials": 100,
+     "language": 100,
+     "preferences": 100
+    },
+    "reasons": [
+     "Cuidados pessoais, medicação e higiene correspondem à sua rotina em hospital e domicílio.",
+     "Exige menos de 1 ano de experiência; você tem cerca de 9,5 anos.",
+     "Edmonton, 21 CAD/h (cerca de 43.700 CAD/ano), acima do seu mínimo."
+    ],
+    "gaps": [
+     "Planejar dietas terapêuticas não aparece no seu currículo.",
+     "A vaga é de nível de entrada, abaixo do seu perfil."
+    ],
+    "red_flags": []
+   },
+   {
+    "job_id": "50253581",
+    "scores": {
+     "skills": 100,
+     "experience": 100,
+     "seniority": 20,
+     "credentials": 100,
+     "language": 100,
+     "preferences": 100
+    },
+    "reasons": [
+     "Todas as tarefas listadas (cuidado pessoal, banho, medicação) fazem parte da sua experiência.",
+     "Experiência exigida inferior a 1 ano; você tem cerca de 9,5 anos.",
+     "Edmonton, 20 CAD/h (cerca de 41.600 CAD/ano), atende seu mínimo."
+    ],
+    "gaps": [
+     "Vaga de nível de entrada e salário mais baixo; a margem sobre seu mínimo de 40.000 é pequena."
+    ],
+    "red_flags": []
+   },
+   {
+    "job_id": "50168359",
+    "scores": {
+     "skills": 95,
+     "experience": 100,
+     "seniority": 20,
+     "credentials": 100,
+     "language": 100,
+     "preferences": 100
+    },
+    "reasons": [
+     "Cuidado a idosos, medicação e higiene correspondem ao seu histórico em geriatria e home care.",
+     "Ensino médio ou experiência equivalente: você atende o requisito.",
+     "Edmonton, 21,10 CAD/h (cerca de 43.900 CAD/ano), atende seu mínimo."
+    ],
+    "gaps": [
+     "Costura e conserto de roupas não aparece no seu currículo; a vaga é de nível de entrada."
+    ],
+    "red_flags": []
+   },
+   {
+    "job_id": "50120528",
+    "scores": {
+     "skills": 95,
+     "experience": 50,
+     "seniority": 20,
+     "credentials": 100,
+     "language": 100,
+     "preferences": 100
+    },
+    "reasons": [
+     "Cuidado pessoal, medicação e higiene fazem parte da sua rotina.",
+     "CPR e Primeiros Socorros exigidos: você tem ambos (2024).",
+     "Edmonton, 21 CAD/h (cerca de 43.700 CAD/ano), atende seu mínimo."
+    ],
+    "gaps": [
+     "A vaga não fixa experiência mínima ('asset'), então o requisito é pouco claro.",
+     "Vaga de nível de entrada."
+    ],
+    "red_flags": []
+   },
+   {
+    "job_id": "50113603",
+    "scores": {
+     "skills": 95,
+     "experience": 100,
+     "seniority": 20,
+     "credentials": 100,
+     "language": 100,
+     "preferences": 50
+    },
+    "reasons": [
+     "Aferir sinais vitais, apoiar alimentação, mobilizar e higienizar pacientes são atividades diárias suas.",
+     "Primeiros Socorros e CPR exigidos: você tem.",
+     "22,50 CAD/h (cerca de 46.800 CAD/ano) atende seu mínimo."
+    ],
+    "gaps": [
+     "Wetaskiwin não está entre suas cidades preferidas (Edmonton, Red Deer); avalie deslocamento ou mudança.",
+     "Vaga de nível de entrada."
+    ],
+    "red_flags": []
+   },
+   {
+    "job_id": "50096911",
+    "scores": {
+     "skills": 90,
+     "experience": 100,
+     "seniority": 20,
+     "credentials": 100,
+     "language": 100,
+     "preferences": 50
+    },
+    "reasons": [
+     "Cuidado pessoal, medicação, higiene e companhia correspondem à sua experiência.",
+     "Exige diploma técnico de 1 a 2 anos: seu diploma de técnica em enfermagem atende; você tem CPR e Primeiros Socorros.",
+     "38 CAD/h (cerca de 79.000 CAD/ano) supera bastante seu mínimo."
+    ],
+    "gaps": [
+     "Calgary não é cidade preferida.",
+     "Experiência específica com pessoas com deficiência não aparece no seu currículo."
+    ],
+    "red_flags": []
+   },
+   {
+    "job_id": "50101708",
+    "scores": {
+     "skills": 20,
+     "experience": 80,
+     "seniority": 60,
+     "credentials": 100,
+     "language": 100,
+     "preferences": 100
+    },
+    "reasons": [
+     "Edmonton, 21 CAD/h (cerca de 43.700 CAD/ano) e ensino médio atendem os requisitos.",
+     "Você tem cerca de 2 anos como babá, o que cobre os 1 a 2 anos exigidos."
+    ],
+    "gaps": [
+     "O foco é cuidado infantil; sua experiência principal é em enfermagem e idosos, e o trabalho de babá foi em meio período com datas imprecisas.",
+     "A vaga não aproveita sua formação em enfermagem."
+    ],
+    "red_flags": []
+   },
+   {
+    "job_id": "50460326",
+    "scores": {
+     "skills": 95,
+     "experience": 100,
+     "seniority": 60,
+     "credentials": 0,
+     "language": 100,
+     "preferences": 50
+    },
+    "reasons": [
+     "Sinais vitais, higiene, mobilização e alimentação de pacientes são o núcleo da sua experiência.",
+     "65.000 CAD/ano supera com folga seu mínimo de 40.000.",
+     "Exige 1 a 2 anos; você tem cerca de 9,5 anos."
+    ],
+    "gaps": [
+     "Exige bachelor's degree, Nursing Aide Certificate e Health Care Aide Certificate, que você não tem; confirme com o empregador se o diploma é mesmo obrigatório e se seu diploma técnico dá equivalência.",
+     "Calgary não é cidade preferida."
+    ],
+    "red_flags": [
+     "requirement_unclear"
+    ]
+   }
+  ]
+ }
+}

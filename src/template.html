@@ -1,0 +1,846 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Vagas com LMIA em Alberta, do Job Bank, ordenadas pela sua situação de imigração. Envie o currículo e veja as compatíveis.">
+<title>Radar Alberta</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wdth,wght@75..100,400..700&display=swap">
+<style>
+/* base reset (formerly supplied by the artifact wrapper) */
+:root { color-scheme: light; padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px); }
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; font: 14px/1.4 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+img { max-width: 100%; }
+[hidden] { display: none !important; }
+</style>
+<style>
+/* Wander-style shell: white page, one sans at 450/550, full-bleed photo hero with a pill search, themed carousels of square
+   photo cards, one black trust band. Each card shows a Pixabay photo of its Alberta region (Rockies, boreal north, badlands,
+   prairie, parkland, Calgary, Edmonton), picked deterministically from the posting id. */
+:root {
+  --ink: #1F1F1F; --ink-2: #5E5E5E; --ink-3: #8A8A8A; --line: #EBEBEB; --soft: #F4F4F4; --white: #FFFFFF; --black: #000000;
+  --green: #18794E; --red: #B42318; --amber: #9A6700; --link: #8AB4FF;
+  --f: "Instrument Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --gut-l: max(20px, env(safe-area-inset-left, 0px)); --gut-r: max(20px, env(safe-area-inset-right, 0px));
+  --hdr: 76px;
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+html { scroll-padding-top: calc(var(--hdr) + 12px); }
+body { margin: 0; background: var(--white); color: var(--ink); font: 450 16px/1.5 var(--f); -webkit-font-smoothing: antialiased; }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 30; background: #22303A; }
+body.scrolled::before { background: var(--white); }
+button, input, select { font: inherit; color: inherit; }
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+h1, h2, h3, p { margin: 0; }
+h1, h2, h3 { font-weight: 550; text-wrap: balance; }
+.wrap { max-width: 1440px; margin: 0 auto; padding-left: var(--gut-l); padding-right: var(--gut-r); }
+.pill { display: inline-flex; align-items: center; justify-content: center; gap: 8px; border: 0; border-radius: 999px; padding: 10px 18px; font-size: 14px; font-weight: 550; line-height: 1.2; cursor: pointer; text-decoration: none; white-space: nowrap; }
+.pill-dark { background: var(--ink); color: #F7F7F7; }
+.pill-dark:hover { background: var(--black); }
+.pill-light { background: var(--soft); color: var(--ink); }
+.pill-light:hover { background: #EAEAEA; }
+.pill-line { background: var(--white); color: var(--ink); box-shadow: inset 0 0 0 1px #DDDDDD; }
+.pill-line:hover { box-shadow: inset 0 0 0 1px var(--ink); }
+.pill svg { width: 16px; height: 16px; flex: none; }
+.vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* header */
+.top { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 20; height: var(--hdr); color: #fff; transition: background-color .2s, color .2s, box-shadow .2s; }
+body.scrolled .top { background: var(--white); color: var(--ink); box-shadow: 0 1px 0 var(--line); }
+.top .wrap { height: 100%; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 16px; }
+.brand { display: inline-flex; align-items: center; gap: 9px; font-weight: 600; font-size: 19px; letter-spacing: -0.01em; color: inherit; text-decoration: none; justify-self: start; }
+.brand svg { width: 26px; height: 26px; }
+.top-actions { display: flex; gap: 8px; justify-self: end; }
+.top .pill-light { background: rgba(255,255,255,.16); color: #fff; backdrop-filter: blur(8px); }
+body.scrolled .top .pill-light { background: var(--soft); color: var(--ink); }
+.top .pill-light .n { display: inline-grid; place-items: center; min-width: 20px; height: 20px; padding: 0 5px; border-radius: 999px; background: var(--white); color: var(--ink); font-size: 12px; }
+body.scrolled .top .pill-light .n { background: var(--ink); color: #fff; }
+.search { display: flex; align-items: center; background: var(--white); color: var(--ink); border-radius: 999px; padding: 5px 5px 5px 6px; box-shadow: 0 2px 12px rgba(0,0,0,.12); width: min(620px, 52vw); }
+body.scrolled .search { box-shadow: 0 0 0 1px var(--line), 0 2px 10px rgba(0,0,0,.06); }
+.sf { display: grid; flex: 1 1 0; min-width: 0; padding: 4px 16px; border-radius: 999px; position: relative; }
+.sf + .sf::before { content: ""; position: absolute; left: 0; top: 22%; bottom: 22%; width: 1px; background: var(--line); }
+.sf:hover { background: var(--soft); }
+.sf label { font-size: 12px; font-weight: 550; line-height: 1.3; }
+.sf input, .sf select { border: 0; background: transparent; padding: 0; font-size: 14px; color: var(--ink-2); width: 100%; min-width: 0; outline: none; text-overflow: ellipsis; appearance: none; cursor: pointer; }
+.sf input { cursor: text; }
+.sf input::placeholder { color: var(--ink-3); }
+.sf:focus-within { background: var(--soft); box-shadow: inset 0 0 0 2px var(--ink); }
+.sf-q { flex-grow: 1.4; }
+.search .go { padding: 12px 18px; }
+
+/* hero */
+.hero { position: relative; margin-top: calc(-1 * var(--hdr)); min-height: 520px; display: grid; place-items: center; overflow: hidden; color: #fff; text-align: center; background: #22303A; }
+.hero > img { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; object-fit: cover; object-position: center 60%; }
+.hero::after { content: ""; position: absolute; inset: 0; background: radial-gradient(ellipse 60% 55% at 50% 52%, rgba(0,0,0,.42), rgba(0,0,0,0) 70%), linear-gradient(rgba(0,0,0,.28), rgba(0,0,0,0) 30%); }
+.hero-in { position: relative; z-index: 1; padding: calc(var(--hdr) + 48px) var(--gut-r) 72px var(--gut-l); display: grid; gap: 14px; justify-items: center; }
+.hero h1 { font-size: clamp(36px, 4.4vw, 60px); line-height: 1.06; letter-spacing: -0.025em; max-width: 16ch; text-shadow: 0 1px 24px rgba(0,0,0,.25); }
+.hero p { font-size: 17px; max-width: 52ch; color: rgba(255,255,255,.92); }
+
+/* carousels */
+.rows { padding-block: 40px 16px; display: grid; gap: 44px; }
+.row-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 14px; }
+.row-head h2 { font-size: 17px; line-height: 1.25; }
+.row-ctl { display: flex; align-items: center; gap: 6px; }
+.see-all { background: none; border: 0; padding: 6px 8px; font-size: 14px; font-weight: 550; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; color: var(--ink); border-radius: 6px; }
+.arrow { width: 30px; height: 30px; border-radius: 50%; border: 0; background: var(--soft); display: grid; place-items: center; cursor: pointer; color: var(--ink); }
+.arrow:hover:not(:disabled) { background: #E6E6E6; }
+.arrow:disabled { opacity: .35; cursor: default; }
+.arrow svg { width: 14px; height: 14px; }
+.track { display: grid; grid-auto-flow: column; grid-auto-columns: calc((100% - 4 * 16px) / 5); gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain; }
+.track::-webkit-scrollbar { display: none; }
+.track > .card { scroll-snap-align: start; }
+
+/* card */
+.card { position: relative; min-width: 0; }
+.card-hit { display: grid; grid-template-columns: minmax(0, 1fr); min-width: 0; gap: 2px; width: 100%; padding: 0; border: 0; background: none; text-align: left; cursor: pointer; border-radius: 14px; }
+.ph { position: relative; display: block; aspect-ratio: 1; border-radius: 14px; overflow: hidden; margin-bottom: 8px; background: var(--soft); }
+.ph > img { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; object-fit: cover; display: block; transition: transform .5s ease; }
+.card-hit:hover .ph > img { transform: scale(1.035); }
+.badge { position: absolute; left: 10px; top: 10px; display: inline-flex; align-items: center; gap: 5px; padding: 4px 10px 4px 8px; border-radius: 999px; background: rgba(40,40,40,.42); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); color: #fff; font-size: 12.5px; font-weight: 550; line-height: 1.3; }
+.badge svg { width: 13px; height: 13px; }
+.heart { position: absolute; right: 8px; top: 8px; width: 36px; height: 36px; border: 0; background: none; padding: 0; display: grid; place-items: center; cursor: pointer; border-radius: 50%; }
+.heart svg { width: 24px; height: 24px; fill: rgba(0,0,0,.35); stroke: #fff; stroke-width: 2; transition: transform .15s; }
+.heart[aria-pressed="true"] svg { fill: #FF385C; }
+.heart:active svg { transform: scale(.88); }
+.c-top { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+.c-title { font-weight: 550; font-size: 15px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.sig { flex: none; display: inline-flex; align-items: center; gap: 5px; font-size: 14px; font-weight: 550; font-variant-numeric: tabular-nums; }
+.sig::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
+.sig.good { color: var(--green); } .sig.warn { color: var(--amber); } .sig.bad { color: var(--red); }
+.c-meta { font-size: 14px; color: var(--ink-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.c-meta b { color: var(--ink); font-weight: 550; }
+.c-note { font-size: 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: var(--ink-3); }
+.c-note.pos { color: var(--green); } .c-note.neg { color: var(--red); }
+
+/* full grid */
+.all { padding-block: 40px 72px; border-top: 1px solid var(--line); margin-top: 40px; }
+.all-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 12px 24px; margin-bottom: 8px; }
+.all-head h2 { font-size: 26px; letter-spacing: -0.015em; line-height: 1.15; }
+.all-hint { color: var(--ink-2); font-size: 15px; max-width: 70ch; margin-bottom: 18px; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 22px; }
+.chip { border: 0; border-radius: 999px; padding: 8px 14px; font-size: 14px; font-weight: 550; background: var(--white); box-shadow: inset 0 0 0 1px #DDDDDD; cursor: pointer; }
+.chip:hover { box-shadow: inset 0 0 0 1px var(--ink); }
+.chip[aria-pressed="true"] { background: var(--ink); color: #fff; box-shadow: none; }
+.chip.x::after { content: " ×"; }
+.sort { margin-left: auto; display: inline-flex; align-items: center; gap: 8px; font-size: 14px; }
+.sort select { border: 0; border-radius: 999px; padding: 8px 32px 8px 14px; background: var(--soft) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%231F1F1F' stroke-width='1.5'/%3E%3C/svg%3E") no-repeat right 13px center; appearance: none; font-weight: 550; font-size: 14px; cursor: pointer; }
+.count { font-size: 15px; color: var(--ink-2); }
+.grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 28px 16px; }
+.more-wrap { display: grid; justify-items: center; gap: 10px; margin-top: 36px; }
+.more-wrap span { font-size: 14px; color: var(--ink-2); }
+.empty { grid-column: 1 / -1; background: var(--soft); border-radius: 14px; padding: 40px 24px; text-align: center; display: grid; gap: 12px; justify-items: center; }
+
+/* black band */
+.trust { background: var(--black); color: #F5F5F5; }
+.trust .wrap { padding-block: 88px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 48px 72px; align-items: start; }
+.trust h2 { font-size: clamp(30px, 3vw, 40px); letter-spacing: -0.02em; line-height: 1.1; max-width: 16ch; }
+.trust .lead { color: #A9A9A9; margin: 14px 0 28px; max-width: 50ch; }
+.cta-card { display: inline-flex; align-items: center; gap: 14px; background: #1E1E1E; border: 0; border-radius: 999px; padding: 6px 22px 6px 6px; cursor: pointer; color: #fff; text-align: left; }
+.cta-card:hover { background: #262626; }
+.thumbs { display: flex; }
+.thumbs span { width: 40px; height: 40px; border-radius: 10px; overflow: hidden; border: 2px solid #1E1E1E; margin-left: -10px; display: block; }
+.thumbs span:first-child { margin-left: 0; border-radius: 999px 10px 10px 999px; }
+.thumbs img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.cta-card b { display: block; font-weight: 550; font-size: 15px; }
+.cta-card em { font-style: normal; color: var(--link); font-size: 14px; font-weight: 550; }
+.feats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 44px 40px; }
+.feat i { display: grid; place-items: center; width: 34px; height: 34px; border: 1px solid #3A3A3A; border-radius: 8px; margin-bottom: 14px; }
+.feat i svg { width: 16px; height: 16px; stroke: #E6E6E6; fill: none; stroke-width: 1.6; }
+.feat h3 { font-size: 16px; margin-bottom: 6px; }
+.feat p { color: #A9A9A9; font-size: 15px; }
+.feat p b { color: #F5F5F5; font-weight: 550; }
+
+/* footer */
+.foot { padding-block: 28px 56px; }
+.foot-top { display: flex; flex-wrap: wrap; gap: 8px 22px; align-items: center; padding-bottom: 28px; border-bottom: 1px solid var(--line); font-size: 14px; color: var(--ink-2); }
+.foot-top .brand { color: var(--ink); font-size: 16px; }
+.foot-top .brand svg { width: 22px; height: 22px; }
+.foot-cols { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 32px; padding-top: 32px; }
+.foot-cols h2 { font-size: 14px; margin-bottom: 12px; }
+.foot-cols ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; font-size: 14px; color: var(--ink-2); }
+.foot-cols li b { color: var(--ink); font-weight: 550; }
+.foot-cols p { font-size: 14px; color: var(--ink-2); }
+.dot-ok, .dot-next, .dot-off { display: inline-block; width: 7px; height: 7px; border-radius: 50%; margin-right: 7px; vertical-align: 1px; }
+.dot-ok { background: var(--green); } .dot-next { background: #C9A227; } .dot-off { background: var(--red); }
+
+/* dialogs */
+dialog { border: 0; padding: 0; border-radius: 20px; max-width: min(960px, calc(100vw - 32px)); width: 100%; max-height: calc(100dvh - 48px); color: var(--ink); background: var(--white); box-shadow: 0 24px 80px rgba(0,0,0,.28); }
+dialog::backdrop { background: rgba(0,0,0,.5); }
+@media (prefers-reduced-motion: no-preference) {
+  dialog[open] { animation: rise .22s ease-out; }
+  @keyframes rise { from { opacity: 0; transform: translateY(14px); } }
+}
+.x-btn { position: absolute; top: 14px; right: 14px; z-index: 2; width: 36px; height: 36px; border-radius: 50%; border: 0; background: var(--white); display: grid; place-items: center; cursor: pointer; box-shadow: 0 1px 6px rgba(0,0,0,.16); }
+.x-btn svg { width: 14px; height: 14px; }
+.banner { position: relative; aspect-ratio: 16 / 6; overflow: hidden; }
+.banner > img { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; object-fit: cover; }
+.credit { position: absolute; right: 14px; bottom: 12px; font-size: 12px; color: rgba(255,255,255,.88); text-shadow: 0 1px 4px rgba(0,0,0,.6); }
+.banner .badge { left: 20px; top: auto; bottom: 18px; font-size: 13.5px; padding: 6px 12px 6px 10px; }
+.d-body { padding: 26px 28px 30px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 340px); gap: 32px; }
+.d-body h2 { font-size: 28px; letter-spacing: -0.02em; line-height: 1.15; }
+.d-sub { color: var(--ink-2); margin: 6px 0 18px; }
+.facts { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 10px 20px; margin: 0; padding: 18px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); font-size: 15px; }
+.facts dt { color: var(--ink-2); } .facts dd { margin: 0; font-variant-numeric: tabular-nums; }
+.sigs { margin-top: 20px; }
+.sigs h3 { font-size: 16px; margin-bottom: 4px; }
+.sigs p.note { font-size: 13.5px; color: var(--ink-2); margin-bottom: 8px; }
+.sigs div { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 14px; padding: 9px 0; border-bottom: 1px solid var(--line); font-size: 15px; }
+.pts { font-weight: 550; font-variant-numeric: tabular-nums; }
+.pts.pos { color: var(--green); } .pts.neg { color: var(--red); } .pts.zero { color: var(--ink-3); }
+.book { border: 1px solid #DDDDDD; border-radius: 16px; padding: 22px; display: grid; gap: 14px; align-self: start; box-shadow: 0 6px 20px rgba(0,0,0,.06); }
+.book .big { font-size: 26px; font-weight: 550; letter-spacing: -0.015em; line-height: 1.1; font-variant-numeric: tabular-nums; }
+.book .big small { font-size: 15px; font-weight: 450; color: var(--ink-2); letter-spacing: 0; }
+.book .sub { color: var(--ink-2); font-size: 14px; margin-top: 2px; }
+.score { display: flex; align-items: center; gap: 14px; padding: 14px; background: var(--soft); border-radius: 12px; }
+.score b { font-size: 30px; font-weight: 600; line-height: 1; font-variant-numeric: tabular-nums; }
+.score b.good { color: var(--green); } .score b.warn { color: var(--amber); } .score b.bad { color: var(--red); }
+.score span { font-size: 14px; color: var(--ink-2); line-height: 1.35; }
+.book .pill { width: 100%; padding: 14px 18px; font-size: 15px; }
+.flag { font-size: 14px; padding: 10px 12px; border-radius: 10px; background: #FDECEA; color: var(--red); }
+
+/* resume dialog */
+.cv { display: grid; grid-template-columns: minmax(0, 340px) minmax(0, 1fr); min-height: 560px; }
+.cv-l { padding: 32px 28px; border-right: 1px solid var(--line); display: grid; align-content: start; gap: 16px; }
+.cv-l h2 { font-size: 24px; letter-spacing: -0.015em; line-height: 1.15; padding-right: 30px; }
+.cv-l .lead { color: var(--ink-2); font-size: 15px; }
+.drop { border: 1.5px dashed #C9C9C9; border-radius: 14px; padding: 22px 16px; text-align: center; display: grid; gap: 4px; cursor: pointer; }
+.drop:hover, .drop.over { border-color: var(--ink); background: var(--soft); }
+.drop b { font-weight: 550; }
+.drop span, .file-info { font-size: 14px; color: var(--ink-2); }
+.err { color: var(--red); font-size: 14px; }
+.fld { display: grid; gap: 6px; }
+.fld > span, .fld > label { font-size: 13px; font-weight: 550; }
+.fld input[type="number"] { border: 1px solid #DDDDDD; border-radius: 10px; padding: 10px 12px; font-size: 15px; }
+.fld input[type="number"]:focus { outline: 2px solid var(--ink); outline-offset: 0; border-color: transparent; }
+.checks { display: flex; flex-wrap: wrap; gap: 6px 16px; }
+.check { display: inline-flex; gap: 8px; align-items: flex-start; font-size: 14.5px; cursor: pointer; }
+.check input { accent-color: var(--ink); width: 16px; height: 16px; margin: 3px 0 0; flex: none; }
+.cv-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.cv-actions .pill { padding: 12px 18px; }
+.pill:disabled { opacity: .4; cursor: not-allowed; }
+.cv-r { padding: 64px 28px 32px; background: #FAFAFA; display: grid; align-content: start; gap: 16px; min-width: 0; overflow: auto; }
+.steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 6px; }
+.step { background: var(--white); border-radius: 10px; padding: 9px 10px; font-size: 12.5px; color: var(--ink-2); box-shadow: inset 0 0 0 1px var(--line); line-height: 1.35; }
+.step b { display: block; color: var(--ink); font-weight: 550; font-size: 13.5px; }
+.step.run { box-shadow: inset 0 0 0 2px var(--ink); }
+.step.done b::after { content: " ✓"; color: var(--green); }
+.cv-note { font-size: 14px; color: var(--ink-2); background: var(--white); border-radius: 12px; padding: 12px 14px; box-shadow: inset 0 0 0 1px var(--line); }
+.cv-note b { color: var(--ink); font-weight: 550; }
+.profile { background: var(--white); border-radius: 14px; padding: 16px 18px; box-shadow: inset 0 0 0 1px var(--line); display: grid; gap: 10px; }
+.profile h3 { font-size: 16px; }
+.profile p { font-size: 15px; color: var(--ink-2); }
+.tags { display: flex; flex-wrap: wrap; gap: 6px; }
+.tag { font-size: 13px; background: var(--soft); border-radius: 999px; padding: 3px 10px; }
+.tag em { font-style: normal; color: var(--ink-3); }
+details.raw summary { cursor: pointer; font-size: 14px; font-weight: 550; text-decoration: underline; text-underline-offset: 3px; }
+pre.json { margin: 10px 0 0; max-height: 220px; overflow: auto; background: var(--ink); color: #E6E6E6; border-radius: 10px; padding: 12px; font: 12px/1.45 ui-monospace, Consolas, monospace; }
+.match { background: var(--white); border-radius: 14px; padding: 16px 18px; box-shadow: inset 0 0 0 1px var(--line); display: grid; gap: 10px; }
+.m-head { display: flex; justify-content: space-between; gap: 12px; align-items: start; }
+.m-head h3 { font-size: 16px; }
+.m-head p { font-size: 14px; color: var(--ink-2); }
+.m-score { flex: none; font-size: 24px; font-weight: 600; line-height: 1; font-variant-numeric: tabular-nums; }
+.m-score.good { color: var(--green); } .m-score.warn { color: var(--amber); } .m-score.bad { color: var(--red); }
+.m-body { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; }
+.bars { display: grid; gap: 6px; }
+.bar { display: grid; grid-template-columns: 92px minmax(0, 1fr) 26px; gap: 8px; align-items: center; font-size: 13px; color: var(--ink-2); }
+.trk { height: 6px; background: #EDEDED; border-radius: 999px; overflow: hidden; }
+.fill { display: block; height: 100%; background: var(--ink); border-radius: 999px; }
+.fill.el { background: var(--green); }
+.bar .v { text-align: right; color: var(--ink); font-weight: 550; font-variant-numeric: tabular-nums; }
+.why { list-style: none; margin: 0; padding: 0; display: grid; gap: 5px; font-size: 14px; }
+.why li { display: grid; grid-template-columns: 12px minmax(0, 1fr); gap: 8px; }
+.why .ok::before { content: "+"; color: var(--green); font-weight: 600; }
+.why .gap::before { content: "−"; color: var(--amber); font-weight: 600; }
+.formula { font-size: 13px; color: var(--ink-2); }
+.cut { display: inline-block; font-size: 12.5px; font-weight: 550; color: var(--red); background: #FDECEA; border-radius: 999px; padding: 2px 9px; margin-top: 4px; }
+
+@media (max-width: 1200px) { .track { grid-auto-columns: calc((100% - 3 * 16px) / 4); } .grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+@media (max-width: 980px) {
+  :root { --hdr: auto; }
+  .top { height: auto; background: var(--white); color: var(--ink); box-shadow: 0 1px 0 var(--line); }
+  body::before { background: var(--white); }
+  .top .pill-light { background: var(--soft); color: var(--ink); }
+  .top .pill-light .n { background: var(--ink); color: #fff; }
+  .top .wrap { grid-template-columns: 1fr auto; padding-block: 10px; }
+  .search { grid-column: 1 / -1; grid-row: 2; width: 100%; box-shadow: 0 0 0 1px var(--line), 0 2px 10px rgba(0,0,0,.06); }
+  .hero { margin-top: 0; min-height: 420px; }
+  .hero-in { padding-top: 64px; padding-bottom: 64px; }
+  html { scroll-padding-top: 150px; }
+  .track { grid-auto-columns: calc((100% - 2 * 14px) / 3); gap: 14px; }
+  .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .trust .wrap { grid-template-columns: minmax(0, 1fr); }
+  .d-body { grid-template-columns: minmax(0, 1fr); }
+  .cv { grid-template-columns: minmax(0, 1fr); }
+  .cv-l { border-right: 0; border-bottom: 1px solid var(--line); }
+  .foot-cols { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 640px) {
+  .search { flex-wrap: wrap; border-radius: 18px; padding: 6px; gap: 2px; }
+  .sf { flex: 1 1 40%; padding: 6px 12px; }
+  .sf-q { flex-basis: 100%; }
+  .sf + .sf::before { display: none; }
+  .search .go { flex-basis: 100%; }
+  .top-actions .lbl { display: none; }
+  .track { grid-auto-columns: 62%; }
+  .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px 12px; }
+  .sort { margin-left: 0; }
+  .feats { grid-template-columns: minmax(0, 1fr); gap: 32px; }
+  .banner { aspect-ratio: 16 / 9; }
+  .d-body { padding: 20px; }
+  .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .m-body { grid-template-columns: minmax(0, 1fr); }
+  .foot-cols { grid-template-columns: minmax(0, 1fr); }
+  dialog { max-width: 100vw; max-height: 100dvh; border-radius: 16px 16px 0 0; margin-bottom: 0; }
+}
+@media (prefers-reduced-motion: reduce) { .ph > img, .top, .heart svg { transition: none; } }
+</style>
+</head>
+<body>
+
+<header class="top" id="top">
+  <div class="wrap">
+    <a class="brand" href="#inicio" aria-label="Radar Alberta, início">
+      <svg viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="13" cy="13" r="11.2"/><circle cx="13" cy="13" r="6.4"/><path d="M13 13 L21 5.5"/><circle cx="18.2" cy="16.4" r="1.7" fill="currentColor" stroke="none"/></svg>
+      Radar Alberta
+    </a>
+    <form class="search" id="search" role="search" aria-label="Buscar vagas">
+      <div class="sf sf-q"><label for="s-q">Cargo</label><input id="s-q" type="search" placeholder="Cargo ou empregador" autocomplete="off"></div>
+      <div class="sf"><label for="s-city">Cidade</label><select id="s-city"><option value="">Qualquer cidade</option></select></div>
+      <div class="sf"><label for="s-status">Situação</label>
+        <select id="s-status">
+          <option value="needs_lmia">Preciso de LMIA</option>
+          <option value="open_permit">Permissão aberta</option>
+          <option value="aaip_target">Busco o AAIP</option>
+          <option value="citizen_pr">Cidadão ou PR</option>
+        </select></div>
+      <button class="pill pill-dark go" type="submit">Buscar</button>
+    </form>
+    <div class="top-actions">
+      <button class="pill pill-light" type="button" id="saved-btn" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg><span class="lbl">Salvas</span><span class="n" id="saved-n">0</span></button>
+      <button class="pill pill-dark" type="button" id="cv-open"><span class="lbl">Analisar currículo</span><svg class="only-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg></button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="hero" id="inicio">
+    <div id="hero-art" style="display:contents"></div>
+    <div class="hero-in">
+      <h1>Trabalho em Alberta para quem vem de fora</h1>
+      <p id="hero-sub">Vagas com LMIA tiradas do Job Bank em __DATA_DATE__, ordenadas pela sua situação de imigração.</p>
+    </div>
+  </section>
+
+  <div class="wrap rows" id="rows" aria-label="Seleções de vagas"></div>
+
+  <section class="wrap all" id="vagas" aria-labelledby="all-title">
+    <div class="all-head">
+      <h2 id="all-title">Todas as vagas</h2>
+      <span class="count" id="count"></span>
+    </div>
+    <p class="all-hint" id="hint"></p>
+    <div class="chips" role="group" aria-label="Filtros">
+      <button class="chip" type="button" data-chip="hist" aria-pressed="false">Empregador já aprovado</button>
+      <button class="chip" type="button" data-chip="above" aria-pressed="false">Acima da mediana</button>
+      <button class="chip" type="button" data-chip="nopause" aria-pressed="false">Sem risco de pausa</button>
+      <button class="chip" type="button" data-chip="saved" aria-pressed="false">Salvas</button>
+      <span id="row-chip"></span>
+      <label class="sort">Ordenar por
+        <select id="sort"><option value="sig">Sinais a seu favor</option><option value="pay">Maior salário</option><option value="new">Mais recentes</option></select>
+      </label>
+    </div>
+    <div class="grid" id="grid"></div>
+    <div class="more-wrap"><span id="shown"></span><button class="pill pill-dark" type="button" id="more" hidden>Mostrar mais vagas</button></div>
+  </section>
+
+  <section class="trust" aria-labelledby="trust-title">
+    <div class="wrap">
+      <div>
+        <h2 id="trust-title">Nada entre você e o anúncio oficial</h2>
+        <p class="lead">Lemos o Job Bank e as listas de LMIA aprovadas, somamos os sinais de cada vaga e levamos você direto ao anúncio do governo.</p>
+        <button class="cta-card" type="button" id="cv-open-2"><span class="thumbs" id="thumbs"></span><span><b>Tem um currículo?</b><em>Ver vagas compatíveis</em></span></button>
+      </div>
+      <div class="feats">
+        <div class="feat"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V9l8-5 8 5v11M9 20v-6h6v6"/></svg></i><h3>Direto do Job Bank</h3><p id="f1">Cada vaga abre o anúncio oficial do governo do Canadá. Coletadas em __DATA_DATE__.</p></div>
+        <div class="feat"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19h16M7 16V9M12 16V5M17 16v-4"/></svg></i><h3>Histórico do empregador</h3><p id="f2">Cruzamos cada empregador com 4.401 LMIAs aprovadas em Alberta entre jul/2025 e jun/2026.</p></div>
+        <div class="feat"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l9 16H3zM12 10v4M12 17h.01"/></svg></i><h3>Alerta de pausa salarial</h3><p>Abaixo de cerca de $36/h, em Calgary e Edmonton, a LMIA pode estar pausada. A vaga perde pontos e ganha um aviso.</p></div>
+        <div class="feat"><i><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></i><h3>O que mais tem LMIA</h3><p id="f4">Contando as ocupações…</p></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="wrap foot">
+  <div class="foot-top">
+    <span class="brand"><svg viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="13" cy="13" r="11.2"/><circle cx="13" cy="13" r="6.4"/><path d="M13 13 L21 5.5"/><circle cx="18.2" cy="16.4" r="1.7" fill="currentColor" stroke="none"/></svg>Radar Alberta</span>
+    <span>Protótipo. Dados de __DATA_DATE__.</span>
+    <span>Fotos: Pixabay, sob a licença de conteúdo do Pixabay. Elas ilustram a região da vaga, não o empregador.</span>
+  </div>
+  <div class="foot-cols">
+    <div><h2>Fontes ligadas</h2><ul id="src-on"></ul></div>
+    <div><h2>Próximas fontes</h2><ul>
+      <li><span class="dot-next"></span>Governo de Alberta, 151 vagas</li>
+      <li><span class="dot-next"></span>Robert Half, 62 vagas</li>
+      <li><span class="dot-next"></span>Randstad, 15 em TI</li>
+      <li><span class="dot-next"></span>New Canadian Jobs, cerca de 10</li>
+      <li><span class="dot-off"></span>Communitech, acesso pendente</li>
+    </ul></div>
+    <div><h2>Sobre os sinais</h2><p>A nota soma o que o anúncio e as listas públicas mostram: LMIA no anúncio, aprovações anteriores do empregador e o risco de pausa por salário baixo. A ocupação (NOC) entra quando a página de cada vaga for coletada.</p></div>
+    <div><h2>Aviso</h2><p>Os sinais não são orientação de imigração. Para analisar o seu caso, procure um consultor licenciado (RCIC) ou um advogado de imigração. A lista de pausas muda a cada trimestre; confirme no ESDC.</p></div>
+  </div>
+</footer>
+
+<dialog id="job-dlg" aria-labelledby="d-title"></dialog>
+
+<dialog id="cv-dlg" aria-labelledby="cv-title">
+  <button class="x-btn" type="button" data-close aria-label="Fechar"><svg viewBox="0 0 14 14" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M2 2l10 10M12 2L2 12"/></svg></button>
+  <div class="cv">
+    <form class="cv-l" id="cv-form" novalidate>
+      <h2 id="cv-title">Encontre as vagas que combinam com você</h2>
+      <p class="lead">O Claude lê o currículo e devolve um perfil sem nome, e-mail ou telefone. O resultado mostra o que combina e o que falta em cada vaga real.</p>
+      <div class="fld"><label for="sample">Ver um exemplo pronto</label><select id="sample"></select></div>
+      <label class="drop" id="drop" for="cv-file" tabindex="0"><b>Arraste o seu currículo aqui</b><span>ou clique para escolher. PDF ou TXT, até 5 MB.</span></label>
+      <input type="file" id="cv-file" accept=".pdf,.txt,application/pdf,text/plain" hidden>
+      <div class="file-info" id="file-info">Nenhum arquivo escolhido.</div>
+      <p class="err" id="file-err" hidden></p>
+      <div class="fld"><span>Cidades de interesse</span><div class="checks" id="pref-cities"></div></div>
+      <div class="fld"><label for="pref-sal">Salário mínimo por ano (CAD)</label><input type="number" id="pref-sal" min="0" step="1000" placeholder="Ex.: 60000"></div>
+      <label class="check"><input type="checkbox" id="consent"> Autorizo o envio do currículo à API do Claude (Anthropic) só para gerar estas recomendações. O site não guarda o arquivo.</label>
+      <div class="cv-actions"><button class="pill pill-dark" type="submit" id="run" disabled>Analisar currículo</button></div>
+    </form>
+    <div class="cv-r">
+      <div class="steps" id="steps">
+        <div class="step"><b>Validação</b>Tipo e tamanho do arquivo</div>
+        <div class="step"><b>AnalistaCurriculo</b>Claude Sonnet 5.5 monta o perfil anônimo</div>
+        <div class="step"><b>Filtro</b>Ocupação, cidade e salário</div>
+        <div class="step"><b>ParserJob</b>Claude Sonnet 5.5 dá notas de 0 a 100</div>
+        <div class="step"><b>Nota final</b>Calculada no código</div>
+      </div>
+      <p class="cv-note" id="cv-note"></p>
+      <div id="cv-out" style="display:grid;gap:12px"></div>
+    </div>
+  </div>
+</dialog>
+
+<script type="application/json" id="jobs-data">__JOBS__</script>
+<script>
+const TODAY = new Date("__TODAY__T12:00:00");
+const API_URL = "__API_URL__"; // Cloudflare Worker running the resume agents on Claude Sonnet 5.5; empty = examples only
+const LOW_WAGE = 36, PAUSE_CITIES = ["Calgary", "Edmonton"];
+const TOWNS = __TOWNS__;
+const IT_RX = /\b(software|developer|programmer|web|data|database|network|computer|information systems|cyber|devops|systems analyst)\b/i;
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const $ = (s, el = document) => el.querySelector(s);
+const esc = (t) => String(t ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const clamp = (n) => Math.max(0, Math.min(100, Math.round(n)));
+const nf = new Intl.NumberFormat("pt-BR", { maximumFractionDigits: 0 });
+const nf2 = new Intl.NumberFormat("pt-BR", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
+const lvl = (n) => (n >= 70 ? "good" : n >= 40 ? "warn" : "bad");
+const daysSince = (d) => (d ? Math.max(0, Math.round((TODAY - new Date(d + "T12:00:00")) / 86400000)) : 999);
+const dateBR = (d) => (d ? d.split("-").reverse().join("/") : "sem data");
+const hourly = (j) => (j.w ? j.w[4] : 0);
+const JOBS = JSON.parse(document.getElementById("jobs-data").textContent);
+const BY_ID = new Map(JOBS.map((j) => [j.id, j]));
+
+/* ---------- photos (Pixabay, chosen per Alberta region) ---------- */
+function hashInt(s) { let h = 2166136261; for (const ch of String(s)) { h ^= ch.charCodeAt(0); h = Math.imul(h, 16777619); } return h >>> 0; }
+const ROCKIES = new Set(["Banff", "Canmore", "Lake Louise", "Jasper", "Hinton", "Cochrane", "Crowsnest Pass", "Blairmore", "Coleman", "Pincher Creek", "Waterton Park", "Grande Cache", "Bragg Creek", "Longview", "Turner Valley", "Black Diamond", "Wildcat", "Sundre", "Rocky Mountain House", "Clearwater County", "Yellowhead County", "Edson", "Cremona", "Foothills"]);
+const BADLANDS = new Set(["Drumheller", "Brooks", "Medicine Hat", "Redcliff", "Hanna", "Bassano", "Oyen", "Bow Island", "Taber", "Enchant", "Millicent", "Grassy Lake", "Acme", "Trochu", "Three Hills", "Iron Springs", "Picture Butte", "Coaldale"]);
+function regionOf(city) {
+  if (city === "Calgary" || city === "Edmonton" || city === "Edmonton International Airport") return "city";
+  if (ROCKIES.has(city)) return "rockies";
+  if (BADLANDS.has(city)) return "badlands";
+  const ll = TOWNS[city]; if (!ll) return "prairie";
+  if (ll[0] >= 54.6) return "north";
+  if (ll[0] >= 52.3) return "parkland";
+  return "prairie";
+}
+const PHOTOS = {"badlands": ["badlands-1501501.jpg", "badlands-1973462.jpg", "badlands-4533854.jpg", "badlands-7373444.jpg"], "calgary": ["calgary-1751847.jpg", "calgary-2226165.jpg", "calgary-232049.jpg"], "edmonton": ["edmonton-104684.jpg", "edmonton-77799.jpg", "edmonton-95943.jpg", "edmonton-98095.jpg"], "north": ["north-1123412.jpg", "north-1602443.jpg", "north-3346407.jpg", "north-5059225.jpg"], "parkland": ["parkland-2102129.jpg", "parkland-4945560.jpg", "parkland-8356402.jpg"], "prairie": ["prairie-195318.jpg", "prairie-4736463.jpg", "prairie-6197976.jpg", "prairie-77289.jpg"], "rockies": ["rockies-1485060.jpg", "rockies-1761286.jpg", "rockies-2297204.jpg", "rockies-3860165.jpg", "rockies-5776542.jpg", "rockies-6888321.jpg", "rockies-8330401.jpg", "rockies-9606525.jpg", "rockies-9714444.jpg"]};
+const HERO_PHOTO = "hero-10315633.jpg";
+function photoName(key, city, seq) {
+  const reg = regionOf(city), group = reg === "city" ? (city === "Calgary" ? "calgary" : "edmonton") : reg, list = PHOTOS[group];
+  let i = hashInt(key) % list.length;
+  if (seq) {
+    const used = seq[group] || (seq[group] = new Set());
+    if (used.size >= list.length) used.clear();
+    while (used.has(i)) i = (i + 1) % list.length;
+    used.add(i);
+  }
+  return list[i];
+}
+const photoUrl = (name) => "img/" + name;
+const photo = (name, eager) => `<img src="${photoUrl(name)}" alt="" ${eager ? "" : 'loading="lazy" '}decoding="async">`;
+
+/* ---------- signals ---------- */
+const isPause = (j) => j.w && j.w[4] < LOW_WAGE && PAUSE_CITIES.includes(j.c);
+const TEER_TXT = (n) => `NOC ${n} (TEER ${n[1]})`;
+// candNocs: the resume's likely NOC codes, when a profile exists. Only facts from the posting and public LMIA lists count here.
+function eligibility(j, status, candNocs) {
+  const items = [];
+  if (status === "citizen_pr") return { score: 100, items: [["Cidadão ou residente permanente, sem restrição de trabalho", 100]] };
+  if (status === "open_permit") {
+    items.push(["Permissão aberta: pode trabalhar para quase qualquer empregador", 75]);
+    items.push(["Empregador já busca trabalhadores estrangeiros (LMIA)", 15]);
+    if (j.hp) items.push([`Empregador teve ${j.hp} ${j.hp === 1 ? "posição aprovada" : "posições aprovadas"} em LMIAs recentes`, 10]);
+  } else if (status === "needs_lmia") {
+    items.push(j.lm === "approved" ? ["Job Bank: LMIA aprovada", 45] : ["Job Bank: LMIA solicitada", 35]);
+    if (j.hp) items.push([`Empregador aprovado em ${j.hq} ${j.hq === 1 ? "trimestre" : "trimestres"} (${j.hp} ${j.hp === 1 ? "posição" : "posições"})`, 15]);
+    if (isPause(j)) items.push([`Salário abaixo de ~$${LOW_WAGE}/h em ${j.c}: possível pausa de LMIA`, -30]);
+  } else {
+    items.push(["LMIA no anúncio reforça a oferta de emprego para o AAIP", 25]);
+    if (j.hp) items.push(["Empregador com histórico de LMIA aprovada", 15]);
+    if (isPause(j)) items.push([`Salário abaixo de ~$${LOW_WAGE}/h em ${j.c}: a LMIA que sustenta a permissão pode estar pausada`, -20]);
+    if (!j.n) items.push(["Ocupação (NOC) ainda não coletada para esta vaga", 0]);
+    else {
+      items.push(Number(j.n[1]) <= 3 ? [`${TEER_TXT(j.n)}: aceita na maioria das vias do AAIP`, 10] : [`${TEER_TXT(j.n)}: aceita só em algumas vias do AAIP`, 0]);
+      if (candNocs && candNocs.has(j.n)) items.push(["A ocupação do anúncio é a mesma do seu currículo", 20]);
+    }
+  }
+  return { score: clamp(items.reduce((a, [, p]) => a + p, 0)), items };
+}
+const UNIT = { year: "ano", month: "mês", week: "semana", biweek: "quinzena" };
+function payShort(j) {
+  if (!j.w) return "salário a combinar";
+  const [mn, mx, u] = j.w;
+  if (u === "hour") return `<b>$${nf2.format(mn)}${mx > mn ? "–" + nf2.format(mx) : ""}</b>/h`;
+  if (u === "year") return `<b>$${nf.format(mn / 1000)}${mx > mn ? "–" + nf.format(mx / 1000) : ""} mil</b>/ano`;
+  return `<b>$${nf.format(mn)}${mx > mn ? "–" + nf.format(mx) : ""}</b>/${UNIT[u]}`;
+}
+function noteFor(j) {
+  if (state.status === "needs_lmia" && isPause(j)) return `<span class="c-note neg">Possível pausa de LMIA</span>`;
+  if (j.hp) return `<span class="c-note pos">Aprovado em ${j.hq} ${j.hq === 1 ? "trimestre anterior" : "trimestres anteriores"}</span>`;
+  if (hourly(j) >= LOW_WAGE) return `<span class="c-note pos">$${nf2.format(hourly(j) - LOW_WAGE)}/h acima da mediana de AB</span>`;
+  const d = daysSince(j.d);
+  return `<span class="c-note">${d === 0 ? "Publicada hoje" : `Publicada há ${d} ${d === 1 ? "dia" : "dias"}`}</span>`;
+}
+
+/* ---------- state ---------- */
+let savedStore = [];
+try { savedStore = JSON.parse(localStorage.getItem("radar-saved") || "[]"); } catch (e) { savedStore = []; }
+const state = { status: "needs_lmia", q: "", city: "", sort: "sig", chips: new Set(), row: -1, shown: 24, saved: new Set(savedStore.filter((id) => BY_ID.has(id))) };
+const persist = () => { try { localStorage.setItem("radar-saved", JSON.stringify([...state.saved])); } catch (e) { /* storage unavailable: keep in memory */ } };
+const scoreOf = (j) => eligibility(j, state.status).score;
+const bySignal = (a, b) => scoreOf(b) - scoreOf(a) || hourly(b) - hourly(a);
+
+const ICON = {
+  check: `<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 8.5l3 3 7-7"/></svg>`,
+  doc: `<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M9 1.5H4.5a1 1 0 0 0-1 1v11a1 1 0 0 0 1 1h7a1 1 0 0 0 1-1V5z"/><path d="M9 1.5V5h3.5"/></svg>`,
+  heart: `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-8-4.9-8-11A4.5 4.5 0 0 1 12 6.6a4.5 4.5 0 0 1 8 2.9c0 6.1-8 11-8 11z"/></svg>`,
+  left: `<svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M9 2L4 7l5 5"/></svg>`,
+  right: `<svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 2l5 5-5 5"/></svg>`,
+  x: `<svg viewBox="0 0 14 14" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M2 2l10 10M12 2L2 12"/></svg>`
+};
+const badge = (j) => (j.hp ? `<span class="badge">${ICON.check}Aprovado antes</span>` : `<span class="badge">${ICON.doc}LMIA solicitada</span>`);
+function card(j, seq) {
+  const e = scoreOf(j), sv = state.saved.has(j.id), pic = photoName(j.id, j.c, seq);
+  return `<article class="card"><button class="card-hit" type="button" data-open="${j.id}" data-photo="${pic}" aria-label="${esc(cap(j.t))}, ${esc(j.e)}, ${esc(j.c)}. ${e} pontos de sinais. Ver detalhes"><span class="ph">${photo(pic)}${badge(j)}</span><span class="c-top"><span class="c-title">${esc(cap(j.t))}</span><span class="sig ${lvl(e)}">${e}</span></span><span class="c-meta">${esc(j.e)}</span><span class="c-meta">${esc(j.c)}, ${payShort(j)}</span>${noteFor(j)}</button><button class="heart" type="button" data-save="${j.id}" aria-pressed="${sv}" aria-label="${sv ? "Remover das salvas" : "Salvar vaga"}">${ICON.heart}</button></article>`;
+}
+
+/* ---------- carousels ---------- */
+const ROWS = [
+  ["Empregadores que já tiveram LMIA aprovada", (j) => j.hp > 0],
+  ["Pagam acima da mediana de Alberta", (j) => hourly(j) >= LOW_WAGE],
+  ["Nas Montanhas Rochosas", (j) => regionOf(j.c) === "rockies"],
+  ["No norte de Alberta", (j) => regionOf(j.c) === "north"],
+  ["Cozinha e restaurantes", (j) => /cook|chef|food|restaurant|baker|kitchen|cafe|barista/i.test(j.t)],
+  ["Obras e ofícios", (j) => /carpenter|construction|framer|drywall|concrete|painter|electrician|plumber|welder|siding|roofer|labourer|mason|millwright|mechanic|technician/i.test(j.t)],
+  ["Cuidado de crianças e idosos", (j) => /child|caregiver|nanny|home support|care provider|personal support/i.test(j.t)],
+  ["Na estrada", (j) => /truck|driver/i.test(j.t)],
+  ["Tecnologia", (j) => IT_RX.test(j.t)]
+];
+function renderRows() {
+  $("#rows").innerHTML = ROWS.map(([title, fn], i) => {
+    const list = JOBS.filter(fn); if (!list.length) return "";
+    const top = list.sort(bySignal).slice(0, 15), seq = {};
+    return `<section aria-labelledby="row-${i}"><div class="row-head"><h2 id="row-${i}">${esc(title)}</h2><div class="row-ctl"><button class="see-all" type="button" data-row="${i}">Ver ${list.length === 1 ? "a vaga" : `as ${nf.format(list.length)}`}</button><button class="arrow" type="button" data-dir="-1" aria-label="Anteriores em ${esc(title)}" disabled>${ICON.left}</button><button class="arrow" type="button" data-dir="1" aria-label="Próximas em ${esc(title)}">${ICON.right}</button></div></div><div class="track" tabindex="-1">${top.map((j) => card(j, seq)).join("")}</div></section>`;
+  }).join("");
+  document.querySelectorAll("#rows .track").forEach((tr) => { tr.addEventListener("scroll", () => syncArrows(tr), { passive: true }); syncArrows(tr); });
+}
+function syncArrows(tr) {
+  const sec = tr.closest("section"), [prev, next] = sec.querySelectorAll(".arrow");
+  prev.disabled = tr.scrollLeft < 4; next.disabled = tr.scrollLeft + tr.clientWidth >= tr.scrollWidth - 4;
+}
+
+/* ---------- grid ---------- */
+const STATUS_HINT = {
+  needs_lmia: "Ordenadas para quem precisa de LMIA: sobem os empregadores que já tiveram LMIA aprovada e caem os salários baixos em Calgary e Edmonton, onde a LMIA pode estar pausada.",
+  open_permit: "Com permissão aberta, todas estas vagas estão ao seu alcance. Use salário e cidade para decidir; empregadores já aprovados aparecem primeiro.",
+  aaip_target: "No AAIP pesa a ocupação (NOC) e a oferta de um empregador de Alberta. Sobem as vagas TEER 0 a 3 e os empregadores já aprovados; caem os salários baixos em Calgary e Edmonton. Com um currículo analisado, sobe também a vaga com a mesma ocupação que a sua.",
+  citizen_pr: "Sem restrição de trabalho: todas as vagas têm nota máxima de sinais. Ordene por salário ou data."
+};
+function filtered() {
+  const q = state.q.toLowerCase(), c = state.chips, rowFn = state.row >= 0 ? ROWS[state.row][1] : null;
+  return JOBS.filter((j) => (!q || (j.t + " " + j.e).toLowerCase().includes(q)) && (!state.city || j.c === state.city)
+    && (!rowFn || rowFn(j)) && (!c.has("hist") || j.hp) && (!c.has("above") || hourly(j) >= LOW_WAGE)
+    && (!c.has("nopause") || !isPause(j)) && (!c.has("saved") || state.saved.has(j.id)));
+}
+function renderGrid() {
+  const list = filtered();
+  list.sort(state.sort === "pay" ? (a, b) => hourly(b) - hourly(a) : state.sort === "new" ? (a, b) => daysSince(a.d) - daysSince(b.d) : bySignal);
+  $("#count").textContent = `${nf.format(list.length)} ${list.length === 1 ? "vaga" : "vagas"}${state.city ? " em " + state.city : ""}${state.q ? ` para “${state.q}”` : ""}`;
+  $("#hint").textContent = STATUS_HINT[state.status];
+  $("#row-chip").innerHTML = state.row >= 0 ? `<button class="chip x" type="button" aria-pressed="true" id="row-clear" aria-label="Remover filtro ${esc(ROWS[state.row][0])}">${esc(ROWS[state.row][0])}</button>` : "";
+  if (!list.length) {
+    const why = state.chips.has("saved") && !state.saved.size ? "Você ainda não salvou nenhuma vaga. Toque no coração de um card para guardar." : "Nenhuma vaga com esses filtros.";
+    $("#grid").innerHTML = `<div class="empty"><p>${why}</p><button class="pill pill-dark" type="button" id="reset">Limpar filtros</button></div>`;
+    $("#more").hidden = true; $("#shown").textContent = ""; return;
+  }
+  const gridSeq = {};
+  $("#grid").innerHTML = list.slice(0, state.shown).map((j) => card(j, gridSeq)).join("");
+  const shown = Math.min(state.shown, list.length);
+  $("#shown").textContent = `Mostrando ${nf.format(shown)} de ${nf.format(list.length)}`;
+  $("#more").hidden = shown >= list.length;
+}
+function resetFilters() {
+  Object.assign(state, { q: "", city: "", row: -1, shown: 24 }); state.chips.clear();
+  $("#s-q").value = ""; $("#s-city").value = "";
+  document.querySelectorAll("[data-chip]").forEach((b) => b.setAttribute("aria-pressed", "false"));
+  syncSavedBtn(); renderGrid();
+}
+const goGrid = () => document.getElementById("vagas").scrollIntoView({ behavior: reduce ? "auto" : "smooth" });
+
+/* ---------- detail dialog ---------- */
+const jobDlg = $("#job-dlg");
+function openJob(id, pic) {
+  const j = BY_ID.get(id); if (!j) return;
+  const e = eligibility(j, state.status), sv = state.saved.has(j.id);
+  let pay = "Salário a combinar", sub = "O anúncio não informa o salário.";
+  if (j.w) {
+    const [mn, mx, u, hmn] = j.w;
+    pay = u === "hour" ? `$${nf2.format(mn)}${mx > mn ? "–" + nf2.format(mx) : ""} <small>por hora</small>` : `$${nf.format(mn)}${mx > mn ? "–" + nf.format(mx) : ""} <small>por ${UNIT[u]}</small>`;
+    sub = u === "hour" ? `Cerca de $${nf.format(hmn * 2080)} por ano em tempo integral.` : `Cerca de $${nf2.format(hmn)} por hora.`;
+  }
+  const d = daysSince(j.d);
+  jobDlg.innerHTML = `
+    <button class="x-btn" type="button" data-close aria-label="Fechar">${ICON.x}</button>
+    <div class="banner">${photo(pic || photoName(j.id, j.c), true)}${badge(j)}<span class="credit">Foto ilustrativa da região, Pixabay</span></div>
+    <div class="d-body">
+      <div>
+        <h2 id="d-title">${esc(cap(j.t))}</h2>
+        <p class="d-sub">${esc(j.e)}, ${esc(j.c)}, Alberta</p>
+        <dl class="facts">
+          <dt>Publicada</dt><dd>${dateBR(j.d)}${d < 999 ? ` (há ${d} ${d === 1 ? "dia" : "dias"})` : ""}</dd>
+          <dt>Modalidade</dt><dd>${{ "On site": "Presencial", "On the road": "Na estrada", Hybrid: "Híbrido" }[j.tw] || esc(j.tw || "Não informada")}</dd>
+          <dt>LMIA</dt><dd>${j.lm === "approved" ? "Aprovada, segundo o Job Bank" : "Solicitada pelo empregador, segundo o Job Bank"}</dd>
+          <dt>Histórico</dt><dd>${j.hp ? `${j.hp} ${j.hp === 1 ? "posição aprovada" : "posições aprovadas"} em ${j.hq} ${j.hq === 1 ? "trimestre" : "trimestres"} (jul/2025 a jun/2026)` : "Empregador não encontrado nas listas de LMIA aprovadas"}</dd>
+          <dt>Ocupação</dt><dd>${j.n ? TEER_TXT(j.n) : "Ainda não coletada"}</dd>
+          <dt>Nº no Job Bank</dt><dd>${esc(j.id)}</dd>
+        </dl>
+        <div class="sigs">
+          <h3>De onde vêm os ${e.score} pontos</h3>
+          <p class="note">Calculado para a situação “${esc($("#s-status").selectedOptions[0].text)}”. Troque a situação na busca para recalcular.</p>
+          ${e.items.map(([t, p]) => `<div><span>${esc(t)}</span><span class="pts ${p > 0 ? "pos" : p < 0 ? "neg" : "zero"}">${p > 0 ? "+" : p < 0 ? "−" : ""}${Math.abs(p)}</span></div>`).join("")}
+        </div>
+      </div>
+      <aside class="book" aria-label="Resumo e ações">
+        <div><div class="big">${pay}</div><p class="sub">${sub}</p></div>
+        <div class="score"><b class="${lvl(e.score)}">${e.score}</b><span>pontos de sinais a seu favor, de 0 a 100</span></div>
+        ${state.status === "needs_lmia" && isPause(j) ? `<p class="flag">Salário abaixo de cerca de $${LOW_WAGE}/h em ${esc(j.c)}. A LMIA para salário baixo pode estar pausada nessa região.</p>` : ""}
+        <a class="pill pill-dark" href="https://www.jobbank.gc.ca/jobsearch/jobpostingtfw/${encodeURIComponent(j.id)}" target="_blank" rel="noopener">Abrir anúncio no Job Bank</a>
+        <button class="pill pill-line" type="button" data-save="${j.id}" aria-pressed="${sv}">${sv ? "Remover das salvas" : "Salvar vaga"}</button>
+      </aside>
+    </div>`;
+  if (!jobDlg.open) jobDlg.showModal();
+  jobDlg.scrollTop = 0;
+}
+
+/* ---------- saving ---------- */
+function syncSavedBtn() { $("#saved-n").textContent = state.saved.size; $("#saved-btn").setAttribute("aria-pressed", state.chips.has("saved")); }
+function toggleSave(id) {
+  state.saved.has(id) ? state.saved.delete(id) : state.saved.add(id); persist();
+  const on = state.saved.has(id);
+  document.querySelectorAll(`[data-save="${CSS.escape(id)}"]`).forEach((b) => {
+    b.setAttribute("aria-pressed", on);
+    if (b.classList.contains("heart")) b.setAttribute("aria-label", on ? "Remover das salvas" : "Salvar vaga"); else b.textContent = on ? "Remover das salvas" : "Salvar vaga";
+  });
+  syncSavedBtn(); if (state.chips.has("saved")) renderGrid();
+}
+
+/* ---------- events ---------- */
+document.addEventListener("click", (e) => {
+  const t = e.target.closest("button, a"); if (!t) return;
+  if (t.dataset.save) { toggleSave(t.dataset.save); return; }
+  if (t.dataset.open) { openJob(t.dataset.open, t.dataset.photo); return; }
+  if (t.dataset.dir) { const tr = t.closest("section").querySelector(".track"); tr.scrollBy({ left: Number(t.dataset.dir) * tr.clientWidth * 0.92, behavior: reduce ? "auto" : "smooth" }); return; }
+  if (t.dataset.row) { state.row = Number(t.dataset.row); state.shown = 24; renderGrid(); goGrid(); return; }
+  if (t.dataset.chip) { const k = t.dataset.chip; state.chips.has(k) ? state.chips.delete(k) : state.chips.add(k); t.setAttribute("aria-pressed", state.chips.has(k)); state.shown = 24; syncSavedBtn(); renderGrid(); return; }
+  if (t.id === "row-clear") { state.row = -1; renderGrid(); return; }
+  if (t.id === "reset") { resetFilters(); return; }
+  if (t.id === "more") { state.shown += 24; renderGrid(); return; }
+  if (t.id === "saved-btn") { const on = !state.chips.has("saved"); on ? state.chips.add("saved") : state.chips.delete("saved"); $('[data-chip="saved"]').setAttribute("aria-pressed", on); syncSavedBtn(); state.shown = 24; renderGrid(); goGrid(); return; }
+  if (t.dataset.close !== undefined) { t.closest("dialog").close(); return; }
+});
+document.querySelectorAll("dialog").forEach((d) => d.addEventListener("click", (e) => { if (e.target === d) d.close(); }));
+$("#search").addEventListener("submit", (e) => { e.preventDefault(); state.q = $("#s-q").value.trim(); state.city = $("#s-city").value; state.shown = 24; renderGrid(); goGrid(); });
+$("#s-status").addEventListener("change", () => { state.status = $("#s-status").value; renderRows(); renderGrid(); if ($("#cv-out").innerHTML) renderMatches(); });
+$("#s-city").addEventListener("change", () => { state.city = $("#s-city").value; state.shown = 24; renderGrid(); });
+$("#sort").addEventListener("change", () => { state.sort = $("#sort").value; state.shown = 24; renderGrid(); });
+const heroEl = $("#inicio");
+const onScroll = () => document.body.classList.toggle("scrolled", window.scrollY > heroEl.offsetHeight - 90);
+addEventListener("scroll", onScroll, { passive: true }); onScroll();
+
+/* ---------- resume: agents on Claude Sonnet 5.5. Examples are real Sonnet outputs on real postings; the final order is computed here ---------- */
+const SAMPLES = __SAMPLES__;
+const LEVEL = { advanced: "avançado", intermediate: "intermediário", basic: "básico", native: "nativo", unknown: "nível não informado" };
+const SEN = { entry: "Iniciante", junior: "Júnior", mid: "Pleno", senior: "Sênior", lead: "Liderança", executive: "Executivo", unknown: "Senioridade não informada" };
+const W_FIT = { skills: 0.30, experience: 0.25, seniority: 0.15, credentials: 0.15, language: 0.05, preferences: 0.10 };
+const recency = (d) => clamp(100 * 0.5 ** (daysSince(d) / 45));
+function salaryScore(j, min) {
+  const h = hourly(j); if (!h) return 40;
+  const s = clamp((h / LOW_WAGE) * 75);
+  return min && h * 2080 < min ? clamp(s * 0.6) : s;
+}
+const itCount = JOBS.filter((j) => IT_RX.test(j.t)).length;
+const PREF_CITIES = ["Calgary", "Edmonton", "Red Deer", "Lethbridge", "Banff", "Canmore"];
+$("#pref-cities").innerHTML = PREF_CITIES.map((c, i) => `<label class="check"><input type="checkbox" value="${c}" ${i < 2 ? "checked" : ""}> ${c}</label>`).join("");
+const minSal = () => Number($("#pref-sal").value) || 0;
+const selCities = () => [...document.querySelectorAll("#pref-cities input:checked")].map((i) => i.value);
+let cvRun = null;
+
+function computeMatches() {
+  const status = state.status, cities = selCities(), min = minSal();
+  const nocs = new Set(cvRun.profile.noc21_candidates.map((n) => n.code));
+  return cvRun.evaluations.map((ev) => {
+    const j = BY_ID.get(ev.job_id); if (!j) return null;
+    const pref = (!cities.length || cities.includes(j.c) ? 50 : 0) + (!min || hourly(j) * 2080 >= min ? 50 : 0);
+    const s = { ...ev.scores, preferences: pref };
+    const fit = Object.entries(W_FIT).reduce((a, [k, w]) => a + w * s[k], 0);
+    const elig = eligibility(j, status, nocs).score;
+    let final = 0.50 * fit + 0.25 * elig + 0.15 * salaryScore(j, min) + 0.10 * recency(j.d);
+    const capped = s.credentials === 0; if (capped) final = Math.min(final, 40);
+    const penal = ev.red_flags.includes("citizen_or_pr_only") && status !== "citizen_pr"; if (penal) final *= 0.2;
+    return { j, ev, s, fit: clamp(fit), elig, final: clamp(final), capped, penal };
+  }).filter(Boolean).sort((a, b) => b.final - a.final);
+}
+const bar = (l, v, c = "") => `<div class="bar"><span>${l}</span><span class="trk"><span class="fill ${c}" style="width:${v}%"></span></span><span class="v">${v}</span></div>`;
+const FLAG = { alberta_licence_required: "Exige licença de Alberta", requirement_unclear: "Anúncio com poucos detalhes" };
+function renderMatches() {
+  if (!cvRun) return;
+  const p = cvRun.profile, m = computeMatches(), yrs = p.total_years_experience;
+  const warn = [];
+  if (p.data_quality.warnings.includes("prompt_injection_attempt")) warn.push("O currículo tinha um texto tentando dar ordens à IA. Ele foi ignorado e não muda a ordem das vagas.");
+  if (p.regulated_profession_flags.length) warn.push(`Profissão regulamentada em Alberta: ${p.regulated_profession_flags.map(esc).join("; ")}. Pode ser preciso validar o diploma ou tirar a licença local.`);
+  $("#cv-out").innerHTML = `
+    <div class="profile"><h3>Perfil montado pelo AnalistaCurriculo</h3><p lang="en">${esc(p.headline)}</p>
+      <div class="tags">${yrs != null ? `<span class="tag">${nf.format(yrs)} ${yrs === 1 ? "ano" : "anos"} <em>de experiência</em></span>` : ""}<span class="tag">${SEN[p.seniority]}</span>${p.noc21_candidates.map((n) => `<span class="tag">NOC ${esc(n.code)} <em>${Math.round(n.confidence * 100)}%</em></span>`).join("")}${p.languages.map((l) => `<span class="tag">${esc(l.language)} <em>${LEVEL[l.level]}</em></span>`).join("")}</div>
+      <div class="tags">${p.skills.map((s) => `<span class="tag">${esc(s.name)} <em>${LEVEL[s.level]}</em></span>`).join("")}</div>
+      ${warn.map((w) => `<p class="flag">${w}</p>`).join("")}
+      <details class="raw"><summary>Ver o JSON devolvido</summary><pre class="json">${esc(JSON.stringify(p, null, 2))}</pre></details></div>
+    ${m.map((r) => `
+      <article class="match">
+        <div class="m-head"><div><h3>${esc(cap(r.j.t))}</h3><p>${esc(r.j.e)}, ${esc(r.j.c)}, ${payShort(r.j)}</p>${r.penal ? `<span class="cut">Só para cidadãos ou PR</span>` : ""}${r.capped ? `<span class="cut">Falta um requisito obrigatório</span>` : ""}${r.ev.red_flags.filter((f) => FLAG[f]).map((f) => `<span class="cut">${FLAG[f]}</span>`).join("")}</div><span class="m-score ${lvl(r.final)}" aria-label="Compatibilidade ${r.final} de 100">${r.final}</span></div>
+        <div class="m-body"><div class="bars">${bar("Aderência", r.fit)}${bar("Sinais", r.elig, "el")}${bar("Habilidades", r.s.skills)}${bar("Experiência", r.s.experience)}${bar("Credenciais", r.s.credentials)}</div>
+          <ul class="why">${r.ev.reasons.map((t) => `<li class="ok"><span>${esc(t)}</span></li>`).join("")}${r.ev.gaps.map((t) => `<li class="gap"><span>${esc(t)}</span></li>`).join("")}</ul></div>
+        <div><button class="pill pill-line" type="button" data-open="${esc(r.j.id)}">Ver a vaga</button></div>
+      </article>`).join("")}
+    <p class="formula">Nota final = 50% aderência + 25% sinais + 15% salário + 10% recência (a recência cai pela metade a cada 45 dias). Se falta um requisito obrigatório, a nota fica limitada a 40. Vaga só para cidadãos, quando a sua situação é outra, fica com 20% da nota.</p>`;
+}
+const setSteps = (st) => document.querySelectorAll(".step").forEach((el, i) => { el.classList.remove("run", "done"); if (st[i]) el.classList.add(st[i]); });
+const STATUS_OPT = (v) => [...$("#s-status").options].find((o) => o.value === v);
+
+function loadSample(key) {
+  const s = SAMPLES[key]; if (!s) return;
+  if (STATUS_OPT(s.prefs.work_status) && state.status !== s.prefs.work_status) {
+    $("#s-status").value = s.prefs.work_status; state.status = s.prefs.work_status; renderRows(); renderGrid();
+  }
+  document.querySelectorAll("#pref-cities input").forEach((i) => { i.checked = s.prefs.preferred_cities.includes(i.value); });
+  $("#pref-sal").value = s.prefs.min_salary_cad_year || "";
+  cvRun = s; setSteps(["done", "done", "done", "done", "done"]);
+  $("#cv-note").innerHTML = `<b>Exemplo: ${esc(s.label)}.</b> Currículo fictício. Perfil e notas gerados pelo Claude Sonnet 5.5 sobre ${s.evaluations.length} vagas reais do Job Bank; a situação na busca mudou para “${esc(STATUS_OPT(s.prefs.work_status).text)}”.`;
+  renderMatches();
+}
+$("#sample").innerHTML = Object.entries(SAMPLES).map(([k, s]) => `<option value="${k}">${esc(s.label)}</option>`).join("");
+$("#sample").addEventListener("change", () => loadSample($("#sample").value));
+
+// Live analysis: PDF/TXT -> /profile -> local prefilter (NOC, title words, city, salary) -> /match with up to 20 job ids.
+const words = (s) => (String(s || "").toLowerCase().match(/[a-z]{4,}/g) || []).filter((w) => !["with", "and", "for", "worker", "general"].includes(w));
+function prefilter(p) {
+  const nocs = new Map(p.noc21_candidates.map((n) => [n.code, n.confidence]));
+  const kw = new Set([...p.roles.flatMap((r) => words(r.title)), ...p.skills.flatMap((s) => words(s.name))]);
+  const cities = selCities(), min = minSal();
+  return JOBS.map((j) => {
+    let s = (nocs.get(j.n) || 0) * 100;
+    if (j.n && !s) for (const c of nocs.keys()) if (c.slice(0, 3) === j.n.slice(0, 3)) s = Math.max(s, 25);
+    s += words(j.t).filter((w) => kw.has(w)).length * 20;
+    if (!s) return null;
+    if (cities.includes(j.c)) s += 10;
+    if (min && hourly(j) * 2080 >= min) s += 5;
+    return [j.id, s];
+  }).filter(Boolean).sort((a, b) => b[1] - a[1]).slice(0, 20).map((x) => x[0]);
+}
+async function api(path, body) {
+  const r = await fetch(API_URL.replace(/\/$/, "") + path, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
+  const out = await r.json().catch(() => ({}));
+  if (!r.ok) throw new Error(out.error || "O servidor de análise não respondeu.");
+  return out;
+}
+const fileB64 = (f) => new Promise((ok, bad) => { const rd = new FileReader(); rd.onload = () => ok(String(rd.result).split(",")[1]); rd.onerror = () => bad(new Error("Não foi possível ler o arquivo.")); rd.readAsDataURL(f); });
+let chosen = null;
+async function analyze() {
+  const f = chosen;
+  $("#run").disabled = true; $("#cv-out").innerHTML = ""; cvRun = null;
+  $("#cv-note").innerHTML = "<b>Analisando.</b> Leva de 20 a 60 segundos; cada etapa fica marcada quando termina.";
+  try {
+    setSteps(["run"]);
+    const file = await fileB64(f), isTxt = f.type === "text/plain" || /\.txt$/i.test(f.name);
+    setSteps(["done", "run"]);
+    const profile = await api("/profile", { file, media_type: isTxt ? "text/plain" : "application/pdf" });
+    if (!profile.data_quality.is_resume) throw new Error("O arquivo não parece um currículo. Envie o PDF do seu currículo.");
+    setSteps(["done", "done", "run"]);
+    const ids = prefilter(profile);
+    if (!ids.length) throw new Error("Nenhuma das vagas com LMIA em Alberta parece com a sua ocupação hoje.");
+    setSteps(["done", "done", "done", "run"]);
+    const prefs = { work_status: state.status, preferred_cities: selCities(), accepts_remote: false, min_salary_cad_year: minSal() || null };
+    const out = await api("/match", { profile, preferences: prefs, job_ids: ids });
+    cvRun = { label: f.name, profile, evaluations: out.evaluations };
+    setSteps(["done", "done", "done", "done", "done"]);
+    $("#cv-note").innerHTML = `<b>Análise de ${esc(f.name)} concluída.</b> ${ids.length} vagas reais avaliadas pelo Claude Sonnet 5.5. Mude cidades, salário ou situação para reordenar sem nova análise.`;
+    renderMatches();
+  } catch (err) {
+    setSteps([]);
+    $("#cv-note").innerHTML = `<b>A análise não terminou.</b> ${esc(err.message)}`;
+  }
+  updateRun();
+}
+const updateRun = () => { $("#run").disabled = !(API_URL && chosen && $("#consent").checked); };
+function acceptFile(f) {
+  const err = $("#file-err"); err.hidden = true; if (!f) return;
+  if (!/\.(pdf|txt)$/i.test(f.name)) { err.textContent = "Esse formato não é aceito. Envie um PDF ou TXT."; err.hidden = false; return; }
+  if (f.size > 5 * 1048576) { err.textContent = `O arquivo tem ${(f.size / 1048576).toFixed(1)} MB. O limite é 5 MB.`; err.hidden = false; return; }
+  chosen = f; $("#file-info").innerHTML = `Arquivo escolhido: <b>${esc(f.name)}</b> (${(f.size / 1024).toFixed(0)} KB)`; updateRun();
+}
+const drop = $("#drop"), fileInput = $("#cv-file");
+fileInput.addEventListener("change", () => acceptFile(fileInput.files[0]));
+["dragenter", "dragover"].forEach((ev) => drop.addEventListener(ev, (e) => { e.preventDefault(); drop.classList.add("over"); }));
+["dragleave", "drop"].forEach((ev) => drop.addEventListener(ev, (e) => { e.preventDefault(); drop.classList.remove("over"); }));
+drop.addEventListener("drop", (e) => acceptFile(e.dataTransfer.files[0]));
+drop.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); fileInput.click(); } });
+$("#consent").addEventListener("change", updateRun);
+$("#cv-form").addEventListener("submit", (e) => { e.preventDefault(); if (!$("#run").disabled) analyze(); });
+$("#pref-sal").addEventListener("input", renderMatches);
+$("#pref-cities").addEventListener("change", renderMatches);
+if (!API_URL) $("#file-info").textContent = "A análise do seu próprio currículo entra no ar quando o servidor da API estiver ligado. Por enquanto, veja os exemplos acima.";
+const openCv = () => { $("#cv-dlg").showModal(); };
+$("#cv-open").addEventListener("click", openCv); $("#cv-open-2").addEventListener("click", openCv);
+
+/* ---------- init ---------- */
+document.getElementById("hero-art").outerHTML = `<img src="${photoUrl(HERO_PHOTO)}" alt="" fetchpriority="high">`;
+const byCity = {}; JOBS.forEach((j) => { byCity[j.c] = (byCity[j.c] || 0) + 1; });
+$("#s-city").innerHTML = `<option value="">Qualquer cidade</option>` + Object.entries(byCity).sort((a, b) => b[1] - a[1]).map(([c, n]) => `<option value="${esc(c)}">${esc(c)} (${n})</option>`).join("");
+$("#hero-sub").textContent = `${nf.format(JOBS.length)} vagas com LMIA tiradas do Job Bank em __DATA_DATE__, ordenadas pela sua situação de imigração.`;
+const matched = JOBS.filter((j) => j.hp).length;
+$("#f2").innerHTML = `Cruzamos cada empregador com 4.401 LMIAs aprovadas em Alberta entre jul/2025 e jun/2026. <b>${nf.format(matched)} vagas</b> são de empregadores já aprovados.`;
+const occ = {}; JOBS.forEach((j) => { occ[j.t] = (occ[j.t] || 0) + 1; });
+const top3 = Object.entries(occ).sort((a, b) => b[1] - a[1]).slice(0, 3);
+$("#f4").innerHTML = `${top3.map(([t, n]) => `${esc(cap(t))} (${n})`).join(", ")}. Em tecnologia, <b>${itCount} de ${nf.format(JOBS.length)}</b>: para TI, o caminho costuma ser permissão aberta ou AAIP.`;
+$("#thumbs").innerHTML = ["Banff", "Fort McMurray", "Drumheller"].map((c, i) => `<span>${photo(photoName("thumb" + i, c))}</span>`).join("");
+$("#src-on").innerHTML = `<li><span class="dot-ok"></span><b>Job Bank</b>, ${nf.format(JOBS.length)} vagas com LMIA</li><li><span class="dot-ok"></span><b>Listas de LMIA aprovadas</b>, 4.401 registros em AB</li><li><span class="dot-ok"></span>${nf.format(matched)} vagas com empregador encontrado</li>`;
+syncSavedBtn(); renderRows(); renderGrid(); loadSample(Object.keys(SAMPLES)[0]);
+</script>
+</body>
+</html>

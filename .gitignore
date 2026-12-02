@@ -1,0 +1,11 @@
+# built by tools/build_site.py (CI builds it on every push)
+/index.html
+/_site/
+
+node_modules/
+.wrangler/
+.dev.vars
+.env
+__pycache__/
+*.pyc
+/.claude/
