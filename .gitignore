@@ -1,5 +1,6 @@
 # built by tools/build_site.py (CI builds it on every push)
 /index.html
+/vagas.html
 /_site/
 
 node_modules/

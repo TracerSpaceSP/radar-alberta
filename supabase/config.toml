@@ -6,6 +6,9 @@ project_id = "scmqntgxetacfnyqgwbr"
 verify_jwt = false
 
 # Called by the public site; protected by CORS, per-IP and daily limits, and jobs read from the database.
+[functions.aggregate]
+verify_jwt = false
+
 [functions.agents]
 verify_jwt = false
 

@@ -1,0 +1,300 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Vagas abertas em Alberta reunidas de vários portais e páginas de carreira, com filtro por área, cidade e tipo de contrato.">
+<title>Vagas em Alberta · Radar Alberta</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wdth,wght@75..100,400..700&display=swap">
+<style>
+/* Same shell as index.html (white page, Instrument Sans, pills and chips), without photos: here the listing text is
+   the content. Single light theme, like the main page. */
+:root {
+  --ink: #1F1F1F; --ink-2: #5E5E5E; --ink-3: #8A8A8A; --line: #EBEBEB; --soft: #F4F4F4; --white: #FFFFFF;
+  --green: #18794E; --green-bg: #E7F4EC; --amber-bg: #FFF4D6; --amber: #8A5A00;
+  --f: "Instrument Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --gut-l: max(20px, env(safe-area-inset-left, 0px)); --gut-r: max(20px, env(safe-area-inset-right, 0px));
+  color-scheme: light; padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; background: var(--white); color: var(--ink); font: 450 16px/1.5 var(--f); -webkit-font-smoothing: antialiased; }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 30; background: var(--white); }
+button, input, select { font: inherit; color: inherit; }
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+h1, h2, h3, p { margin: 0; }
+h1, h2, h3 { font-weight: 550; text-wrap: balance; }
+a { color: inherit; }
+.wrap { max-width: 1280px; margin: 0 auto; padding-left: var(--gut-l); padding-right: var(--gut-r); }
+.pill { display: inline-flex; align-items: center; justify-content: center; gap: 8px; border: 0; border-radius: 999px; padding: 10px 18px; font-size: 14px; font-weight: 550; line-height: 1.2; cursor: pointer; text-decoration: none; white-space: nowrap; }
+.pill-dark { background: var(--ink); color: #F7F7F7; }
+.pill-dark:hover { background: #000; }
+.pill-light { background: var(--soft); color: var(--ink); }
+.pill-light:hover { background: #EAEAEA; }
+.pill svg { width: 16px; height: 16px; flex: none; }
+
+.top { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 20; background: var(--white); box-shadow: 0 1px 0 var(--line); }
+.top .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-block: 14px; }
+.brand { display: inline-flex; align-items: center; gap: 9px; font-weight: 600; font-size: 19px; letter-spacing: -0.01em; text-decoration: none; white-space: nowrap; }
+.brand svg { width: 26px; height: 26px; }
+.nav { display: flex; gap: 6px; }
+.nav a[aria-current="page"] { background: var(--ink); color: #fff; }
+
+.intro { padding-block: 40px 20px; display: grid; gap: 10px; }
+.intro h1 { font-size: clamp(30px, 3.6vw, 46px); line-height: 1.08; letter-spacing: -0.025em; max-width: 20ch; }
+.intro p { color: var(--ink-2); font-size: 17px; max-width: 62ch; }
+
+.filters { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) minmax(0, 1fr) auto; gap: 10px; align-items: end; padding-block: 12px 16px; }
+.fld { display: grid; gap: 5px; min-width: 0; }
+.fld label, .fld > span { font-size: 13px; font-weight: 550; }
+.fld input[type="search"], .fld select { width: 100%; min-width: 0; border: 1px solid #DDDDDD; border-radius: 12px; padding: 11px 14px; font-size: 15px; background: var(--white); }
+.fld select { appearance: none; padding-right: 34px; background: var(--white) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%231F1F1F' stroke-width='1.5'/%3E%3C/svg%3E") no-repeat right 14px center; cursor: pointer; }
+.fld input:focus, .fld select:focus { outline: 2px solid var(--ink); outline-offset: 0; border-color: transparent; }
+.check { display: inline-flex; gap: 8px; align-items: center; font-size: 14.5px; cursor: pointer; padding: 11px 4px; white-space: nowrap; }
+.check input { accent-color: var(--ink); width: 16px; height: 16px; margin: 0; }
+
+.chips { display: flex; flex-wrap: wrap; gap: 8px; padding-bottom: 20px; border-bottom: 1px solid var(--line); }
+.chip { border: 0; border-radius: 999px; padding: 8px 14px; font-size: 14px; font-weight: 550; background: var(--white); box-shadow: inset 0 0 0 1px #DDDDDD; cursor: pointer; display: inline-flex; gap: 6px; align-items: baseline; }
+.chip:hover { box-shadow: inset 0 0 0 1px var(--ink); }
+.chip[aria-pressed="true"] { background: var(--ink); color: #fff; box-shadow: none; }
+.chip .n { font-weight: 450; color: var(--ink-3); font-variant-numeric: tabular-nums; font-size: 13px; }
+.chip[aria-pressed="true"] .n { color: #BDBDBD; }
+.chip[data-empty] { opacity: .45; }
+
+.bar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 6px 20px; padding-block: 18px 14px; }
+.bar h2 { font-size: 22px; letter-spacing: -0.015em; }
+.bar span { color: var(--ink-2); font-size: 14px; }
+
+.list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.job { display: grid; grid-template-rows: auto auto auto 1fr auto; gap: 8px; min-width: 0; border-radius: 16px; padding: 18px 18px 16px; box-shadow: inset 0 0 0 1px var(--line); background: var(--white); }
+.job-top { display: flex; justify-content: space-between; gap: 10px; font-size: 13px; color: var(--ink-2); }
+.area { font-weight: 550; color: var(--ink); }
+.job h3 { font-size: 17px; line-height: 1.3; letter-spacing: -0.01em; overflow-wrap: anywhere; }
+.who { font-size: 14.5px; color: var(--ink-2); overflow-wrap: anywhere; }
+.who b { color: var(--ink); font-weight: 550; }
+.sum { font-size: 14px; color: var(--ink-2); line-height: 1.45; overflow-wrap: anywhere; }
+.facts { display: flex; flex-wrap: wrap; gap: 6px; }
+.tag { font-size: 12.5px; font-weight: 550; border-radius: 999px; padding: 3px 10px; background: var(--soft); }
+.tag.lmia { background: var(--green-bg); color: var(--green); }
+.tag.pay { background: var(--amber-bg); color: var(--amber); }
+.job-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; padding-top: 10px; border-top: 1px solid var(--line); margin-top: 4px; }
+.src { display: grid; gap: 2px; font-size: 12.5px; color: var(--ink-3); min-width: 0; }
+/* Adzuna's terms: every displayed listing labelled "Adzuna", at least 116 x 23 px, linked to the local Adzuna site. */
+.adz { display: inline-flex; align-items: center; justify-content: center; min-width: 116px; min-height: 23px; padding: 2px 10px; border-radius: 6px; background: #E9F1FB; color: #1A4E8A; font-size: 13px; font-weight: 600; text-decoration: none; letter-spacing: .01em; }
+.adz:hover { background: #DCE8F7; }
+.also a { color: var(--ink-2); }
+
+.more-wrap { display: grid; justify-items: center; gap: 10px; padding-block: 32px 64px; }
+.more-wrap span { font-size: 14px; color: var(--ink-2); }
+.empty { grid-column: 1 / -1; background: var(--soft); border-radius: 16px; padding: 40px 24px; text-align: center; display: grid; gap: 12px; justify-items: center; }
+.empty p { max-width: 52ch; color: var(--ink-2); }
+.skel { height: 230px; border-radius: 16px; background: linear-gradient(90deg, var(--soft), #FAFAFA, var(--soft)); background-size: 200% 100%; }
+@media (prefers-reduced-motion: no-preference) { .skel { animation: sh 1.2s linear infinite; } @keyframes sh { to { background-position: -200% 0; } } }
+
+.foot { border-top: 1px solid var(--line); padding-block: 28px 48px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; font-size: 14px; color: var(--ink-2); }
+.foot h2 { font-size: 14px; color: var(--ink); margin-bottom: 10px; }
+.foot ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+
+@media (max-width: 980px) {
+  .list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .filters { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .filters .fld-q { grid-column: 1 / -1; }
+  .foot { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 640px) {
+  .list { grid-template-columns: minmax(0, 1fr); }
+  .nav .lbl-long { display: none; }
+  .nav .pill { padding: 9px 13px; }
+  .brand { font-size: 17px; }
+  .chips { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin-inline: calc(-1 * var(--gut-l)) calc(-1 * var(--gut-r)); padding-inline: var(--gut-l) var(--gut-r); }
+  .chip { flex: none; }
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="./" aria-label="Radar Alberta, vagas com LMIA">
+      <svg viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="13" cy="13" r="11.2"/><circle cx="13" cy="13" r="6.4"/><path d="M13 13 L21 5.5"/><circle cx="18.2" cy="16.4" r="1.7" fill="currentColor" stroke="none"/></svg>
+      Radar Alberta
+    </a>
+    <nav class="nav" aria-label="Seções">
+      <a class="pill pill-light" href="./"><span class="lbl-long">Vagas&nbsp;</span>com LMIA</a>
+      <a class="pill pill-light" href="vagas.html" aria-current="page">Todas<span class="lbl-long">&nbsp;as vagas</span></a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="intro" aria-labelledby="h1">
+    <h1 id="h1">Vagas abertas em Alberta, de vários portais</h1>
+    <p id="intro-sub">Reunimos anúncios de portais de emprego e de páginas de carreira de empresas de Alberta, sem filtro de LMIA. Cada vaga abre o anúncio original.</p>
+  </section>
+
+  <form class="filters" id="filters" role="search" aria-label="Filtrar vagas">
+    <div class="fld fld-q"><label for="f-q">Buscar</label><input id="f-q" type="search" placeholder="Cargo, empresa ou palavra" autocomplete="off" maxlength="80"></div>
+    <div class="fld"><label for="f-city">Cidade</label><select id="f-city"><option value="">Qualquer cidade</option></select></div>
+    <div class="fld"><label for="f-tipo">Contrato</label>
+      <select id="f-tipo">
+        <option value="">Qualquer contrato</option>
+        <option value="integral">Tempo integral</option>
+        <option value="parcial">Meio período</option>
+        <option value="temporario">Temporário ou contrato</option>
+      </select></div>
+    <label class="check"><input type="checkbox" id="f-lmia"> Empregador com LMIA aprovada</label>
+  </form>
+
+  <div class="chips" id="areas" role="group" aria-label="Área"></div>
+
+  <div class="bar"><h2 id="total" aria-live="polite">Carregando vagas…</h2><span id="updated"></span></div>
+  <div class="list" id="list" aria-busy="true"></div>
+  <div class="more-wrap"><span id="shown"></span><button class="pill pill-dark" type="button" id="more" hidden>Carregar mais vagas</button></div>
+</main>
+
+<footer class="wrap foot">
+  <div><h2>De onde vêm as vagas</h2><ul id="sources">
+    <li><a href="https://www.adzuna.ca" target="_blank" rel="noopener noreferrer">Vagas por Adzuna</a></li>
+    <li>Páginas de carreira de empresas de Alberta (Jobber, Neo Financial, Benevity)</li>
+  </ul></div>
+  <div><h2>Como funciona</h2><p>A lista é atualizada a cada 7 horas. Anúncios repetidos em mais de uma fonte aparecem uma vez. Vagas publicadas há mais de 30 dias saem da lista. A área é deduzida do título e da categoria do anúncio e pode errar.</p></div>
+  <div><h2>Selo de LMIA</h2><p>“Empregador com LMIA aprovada” cruza o nome da empresa com as listas públicas de LMIA positivas de Alberta (jul/2025 a jun/2026). Não indica que esta vaga oferece LMIA. Para o seu caso, procure um consultor licenciado (RCIC).</p></div>
+</footer>
+
+<script>
+const SUPA_URL = "__SUPABASE_URL__", SUPA_KEY = "__SUPABASE_KEY__"; // publishable key: read-only RPC radar_listings()
+const AREAS = ["Tecnologia", "Saúde", "Engenharia", "Petróleo Gás e Energia", "Construção e Ofícios", "Administrativo e Finanças",
+  "Vendas e Atendimento", "Logística e Transporte", "Hotelaria e Alimentação", "Educação", "Agricultura", "Outros"];
+const TIPO = { integral: "Tempo integral", parcial: "Meio período", temporario: "Temporário" };
+const FONTE = { adzuna: "Adzuna", jooble: "Jooble", empresa: "site da empresa" };
+const PAGE = 24;
+const $ = (s) => document.querySelector(s);
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+const nf = new Intl.NumberFormat("pt-BR");
+const safeUrl = (u) => /^https:\/\/[^\s"<>]+$/.test(u || "") ? u : null;
+const state = { area: "", cidade: "", tipo: "", q: "", lmia: false, offset: 0, total: 0, seq: 0 };
+
+function ago(iso) {
+  const days = Math.floor((Date.now() - new Date(iso)) / 86400000);
+  if (days <= 0) return "hoje";
+  if (days === 1) return "ontem";
+  return days < 30 ? `há ${days} dias` : new Date(iso).toLocaleDateString("pt-BR");
+}
+function pay(v) {
+  if (v.salario_min == null) return "";
+  const f = (n) => v.salario_unidade === "hora" ? `$${nf.format(Number(n))}` : `$${nf.format(Math.round(Number(n) / 1000))} mil`;
+  const range = v.salario_max != null && Number(v.salario_max) !== Number(v.salario_min) ? `${f(v.salario_min)}–${f(v.salario_max)}` : f(v.salario_min);
+  return `${range} ${v.salario_unidade === "hora" ? "por hora" : "por ano"}`;
+}
+function sourceLine(v) {
+  const main = v.fonte === "adzuna"
+    ? `<a class="adz" href="https://www.adzuna.ca" target="_blank" rel="noopener noreferrer">Vaga via Adzuna</a>`
+    : `<span>Fonte: ${esc(FONTE[v.fonte] || v.fonte)}</span>`;
+  const extras = (v.fontes_extras || []).filter((x) => safeUrl(x.link));
+  const also = extras.length ? `<span class="also">Também em ${extras.map((x) => `<a href="${esc(x.link)}" target="_blank" rel="noopener noreferrer nofollow">${esc(FONTE[x.fonte] || x.fonte)}</a>`).join(", ")}</span>` : "";
+  return main + also;
+}
+function card(v) {
+  const link = safeUrl(v.link);
+  const p = pay(v);
+  const facts = [
+    v.lmia > 0 ? `<span class="tag lmia" title="O empregador aparece nas listas de LMIA positivas de Alberta">Empregador com LMIA aprovada</span>` : "",
+    p ? `<span class="tag pay">${esc(p)}</span>` : "",
+    v.tipo_contrato ? `<span class="tag">${esc(TIPO[v.tipo_contrato])}</span>` : "",
+  ].join("");
+  return `<article class="job">
+    <div class="job-top"><span class="area">${esc(v.area)}</span><time datetime="${esc(v.publicada_em)}">${ago(v.publicada_em)}</time></div>
+    <h3>${esc(v.titulo)}</h3>
+    <p class="who">${v.empresa ? `<b>${esc(v.empresa)}</b> · ` : ""}${esc(v.cidade || "Alberta")}</p>
+    <div style="display:grid;gap:10px;align-content:start">${facts ? `<div class="facts">${facts}</div>` : ""}${v.resumo ? `<p class="sum">${esc(v.resumo)}</p>` : ""}</div>
+    <div class="job-foot"><div class="src">${sourceLine(v)}</div>
+      ${link ? `<a class="pill pill-dark" href="${esc(link)}" target="_blank" rel="noopener noreferrer nofollow">Ver vaga</a>` : ""}</div>
+  </article>`;
+}
+
+async function rpc(body) {
+  const r = await fetch(SUPA_URL + "/rest/v1/rpc/radar_listings", { method: "POST", headers: { apikey: SUPA_KEY, "Content-Type": "application/json" }, body: JSON.stringify(body) });
+  if (!r.ok) throw new Error("HTTP " + r.status);
+  return r.json();
+}
+
+function paintAreas(counts) {
+  const all = Object.values(counts).reduce((a, b) => a + b, 0);
+  const focused = document.activeElement?.dataset?.area; // keep keyboard focus on the chip that was clicked
+  $("#areas").innerHTML = [["", "Todas", all], ...AREAS.map((a) => [a, a, counts[a] || 0])]
+    .map(([val, label, n]) => `<button class="chip" type="button" data-area="${esc(val)}" aria-pressed="${state.area === val}"${n ? "" : " data-empty"}>${esc(label)}<span class="n">${nf.format(n)}</span></button>`).join("");
+  if (focused !== undefined) [...$("#areas").children].find((b) => b.dataset.area === focused)?.focus();
+}
+// Sources line and intro follow what is really in the database (Adzuna only once its key is set).
+const SRC = {
+  adzuna: ["o Adzuna", `<li><a href="https://www.adzuna.ca" target="_blank" rel="noopener noreferrer">Vagas por Adzuna</a></li>`],
+  jooble: ["o Jooble", `<li><a href="https://jooble.org" target="_blank" rel="noopener noreferrer">Vagas por Jooble</a></li>`],
+  empresa: ["páginas de carreira de empresas de Alberta", `<li>Páginas de carreira de empresas de Alberta (Jobber, Neo Financial, Benevity)</li>`],
+};
+function paintSources(fontes) {
+  const on = Object.keys(SRC).filter((k) => fontes[k]);
+  if (!on.length) return;
+  const names = on.map((k) => SRC[k][0]);
+  const joined = names.length > 1 ? names.slice(0, -1).join(", ") + " e " + names.at(-1) : names[0];
+  $("#intro-sub").textContent = `Reunimos anúncios de ${joined}, sem filtro de LMIA. Cada vaga abre o anúncio original.`;
+  $("#sources").innerHTML = on.map((k) => SRC[k][1]).join("");
+}
+function paintCities(list) {
+  if ($("#f-city").options.length > 1) return; // filled once; the list covers all listings
+  $("#f-city").insertAdjacentHTML("beforeend", list.map(([c, n]) => `<option value="${esc(c)}">${esc(c)} (${nf.format(n)})</option>`).join(""));
+}
+
+async function load(append = false) {
+  const seq = ++state.seq;
+  if (!append) { state.offset = 0; $("#list").setAttribute("aria-busy", "true"); if (!$("#list").children.length) $("#list").innerHTML = '<div class="skel"></div>'.repeat(6); }
+  $("#more").disabled = true;
+  try {
+    const d = await rpc({ p_area: state.area || null, p_cidade: state.cidade || null, p_tipo: state.tipo || null, p_q: state.q || null,
+      p_lmia: state.lmia, p_offset: state.offset, p_limit: PAGE });
+    if (seq !== state.seq) return; // a newer filter change already answered
+    state.total = d.total;
+    paintAreas(d.por_area || {}); paintCities(d.cidades || []); paintSources(d.fontes || {});
+    const html = (d.vagas || []).map(card).join("");
+    if (append) $("#list").insertAdjacentHTML("beforeend", html); else $("#list").innerHTML = html;
+    state.offset += (d.vagas || []).length;
+    if (!d.total) {
+      const any = Object.values(d.fontes || {}).reduce((a, b) => a + b, 0);
+      $("#list").innerHTML = any
+        ? `<div class="empty"><p>Nenhuma vaga com esses filtros.</p><button class="pill pill-dark" type="button" id="reset">Limpar filtros</button></div>`
+        : `<div class="empty"><p>A primeira coleta ainda não terminou. A lista é atualizada a cada 7 horas; volte em alguns minutos.</p></div>`;
+    }
+    $("#total").textContent = d.total === 1 ? "1 vaga" : `${nf.format(d.total)} vagas`;
+    const at = d.atualizado_em ? new Date(d.atualizado_em) : null;
+    $("#updated").textContent = at ? `Atualizada em ${at.toLocaleDateString("pt-BR")} às ${at.toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" })}` : "";
+    $("#shown").textContent = d.total ? `Mostrando ${nf.format(state.offset)} de ${nf.format(d.total)}` : "";
+    $("#more").hidden = state.offset >= d.total;
+  } catch {
+    if (seq !== state.seq) return;
+    $("#total").textContent = "Não foi possível carregar as vagas";
+    $("#list").innerHTML = `<div class="empty"><p>O servidor de vagas não respondeu. Verifique a conexão e tente de novo.</p><button class="pill pill-dark" type="button" id="retry">Tentar de novo</button></div>`;
+    $("#more").hidden = true;
+  } finally {
+    if (seq === state.seq) { $("#list").setAttribute("aria-busy", "false"); $("#more").disabled = false; }
+  }
+}
+
+function resetFilters() {
+  Object.assign(state, { area: "", cidade: "", tipo: "", q: "", lmia: false });
+  $("#f-q").value = ""; $("#f-city").value = ""; $("#f-tipo").value = ""; $("#f-lmia").checked = false;
+  load();
+}
+let typing;
+$("#f-q").addEventListener("input", (e) => { clearTimeout(typing); typing = setTimeout(() => { state.q = e.target.value.trim(); load(); }, 300); });
+$("#filters").addEventListener("submit", (e) => { e.preventDefault(); clearTimeout(typing); state.q = $("#f-q").value.trim(); load(); });
+$("#f-city").addEventListener("change", (e) => { state.cidade = e.target.value; load(); });
+$("#f-tipo").addEventListener("change", (e) => { state.tipo = e.target.value; load(); });
+$("#f-lmia").addEventListener("change", (e) => { state.lmia = e.target.checked; load(); });
+$("#areas").addEventListener("click", (e) => { const b = e.target.closest("[data-area]"); if (!b) return; state.area = b.dataset.area; load(); });
+$("#more").addEventListener("click", () => load(true));
+$("#list").addEventListener("click", (e) => { if (e.target.id === "reset") resetFilters(); if (e.target.id === "retry") load(); });
+paintAreas({});
+load();
+</script>
+</body>
+</html>

@@ -1,0 +1,109 @@
+{
+  "areas": {
+    "Tecnologia": [
+      "software", "developer", "programmer", "devops", "full stack", "fullstack", "front end", "frontend", "back end",
+      "backend", "web developer", "web designer", "data scientist", "data analyst", "data engineer", "machine learning",
+      "business intelligence", "it support", "it technician", "it analyst", "it specialist", "it manager",
+      "information technology", "help desk", "helpdesk", "service desk", "desktop support", "technical support",
+      "application support", "systems administrator", "system administrator", "network administrator", "network engineer",
+      "sysadmin", "cybersecurity", "cyber security", "information security", "security analyst", "cloud", "site reliability",
+      "sre", "qa analyst", "qa engineer", "test automation", "database administrator", "dba", "solutions architect",
+      "software architect", "ux designer", "ui designer", "product manager", "scrum master", "salesforce", "erp", "sap",
+      "computer", "programming", "staff developer", "mobile developer", "ios", "android", "user support", "network support",
+      "systems analyst", "business systems analyst", "telecommunications technician", "data science", "data platform",
+      "analytics engineer"
+    ],
+    "Saúde": [
+      "nurse", "nurses", "nursing", "registered nurse", "rn", "lpn", "health care aide", "healthcare aide", "hca",
+      "care aide", "caregiver", "personal support worker", "psw", "home support", "physician", "doctor", "physiotherap*",
+      "pharmac*", "dental", "dentist", "hygienist", "medical", "paramedic", "emt", "respiratory therap*",
+      "occupational therap*", "speech language", "psycholog*", "counsellor", "counselor", "social worker", "mental health",
+      "addiction", "optometr*", "radiolog*", "sonograph*", "mri", "ultrasound", "medical laboratory", "lab technologist",
+      "physio", "massage therapist", "chiropract*", "audiolog*", "health", "clinic", "hospital", "patient", "long term care",
+      "continuing care", "personal care", "home care", "care attendant", "home care worker", "persons with disabilities",
+      "community rehabilitation", "child and youth worker", "surgeon", "psychiatrist", "pediatrician", "gynecologist",
+      "rheumatologist", "cardiologist", "dermatologist", "speech pathologist"
+    ],
+    "Petróleo Gás e Energia": [
+      "oil and gas", "oil gas", "oilfield", "oil sands", "oilsands", "petroleum", "pipeline", "drilling", "driller", "rig",
+      "roughneck", "derrickhand", "floorhand", "wellsite", "well site", "frac", "completions", "production operator",
+      "process operator", "power engineer", "refinery", "upstream", "midstream", "reservoir", "geolog*", "geophysic*",
+      "natural gas", "energy", "solar", "wind turbine", "power plant", "power line", "powerline", "lineman", "lineworker",
+      "petrochemical", "chemical operator", "plant operator", "steam", "boiler", "utility", "utilities",
+      "electrical utility", "hydrogen", "carbon capture", "oil"
+    ],
+    "Engenharia": [
+      "engineer", "engineering", "eit", "p eng", "peng", "drafter", "drafting", "cad technician", "cad designer", "civil",
+      "mechanical engineer", "electrical engineer", "structural", "geotechnical", "surveyor", "survey technician",
+      "engineering technologist", "technologist", "project engineer", "process engineer", "quality engineer", "architect",
+      "architectural", "design engineer", "field engineer", "estimator", "instrumentation engineer", "controls engineer",
+      "manufacturing engineer", "environmental engineer", "chemical engineer"
+    ],
+    "Construção e Ofícios": [
+      "carpenter", "electrician", "plumber", "welder", "welding", "heavy equipment", "equipment operator", "labourer",
+      "laborer", "construction", "general labour", "framer", "roofer", "drywall", "painter", "mason", "bricklayer",
+      "concrete", "finisher", "heavy duty mechanic", "heavy duty technician", "millwright", "automotive technician",
+      "auto technician", "mechanic", "journeyman", "journeyperson", "apprentice", "ironworker", "pipefitter", "steamfitter",
+      "gas fitter", "gasfitter", "hvac", "refrigeration", "sheet metal", "insulator", "crane operator", "scaffold*",
+      "glazier", "cabinet maker", "machinist", "fabricator", "maintenance technician", "maintenance worker",
+      "maintenance mechanic", "handyman", "landscap*", "tile setter", "flooring", "foreman", "superintendent",
+      "site supervisor", "instrument technician", "instrumentation technician", "electrical technician", "trades",
+      "tradesperson", "red seal", "installer", "renovation", "demolition", "paving", "excavator", "loader operator",
+      "grader operator", "general contractor", "assembler", "production worker", "manufacturing", "cabinetmaker",
+      "renovator", "tilesetter", "tilesetters", "plasterer", "stucco", "automotive", "auto body", "lubrication technician",
+      "parts technician", "tire", "carpenters", "floor covering", "millwork", "dozer operator", "machine operator",
+      "roofers", "shingler", "shinglers", "lathers", "machine fitter", "truss", "granite", "cladder", "pipelayer", "cnc",
+      "electronic service technician", "security systems technician", "alarm system technician", "cell phone repair",
+      "cellular telephone technician", "electric motor", "marine technician", "hot tub", "building maintenance",
+      "maintenance supervisor", "maintenance manager", "earth boring"
+    ],
+    "Administrativo e Finanças": [
+      "accountant", "accounting", "bookkeeper", "bookkeeping", "payroll", "accounts payable", "accounts receivable",
+      "financial analyst", "finance", "financial", "controller", "auditor", "audit", "tax", "cpa",
+      "administrative assistant", "admin assistant", "administrative", "administrator", "office manager", "office assistant",
+      "office administrator", "receptionist", "executive assistant", "clerk", "data entry", "human resources", "hr",
+      "recruiter", "recruitment", "talent acquisition", "legal assistant", "paralegal", "lawyer", "legal counsel", "bank",
+      "banking", "teller", "loan", "mortgage", "insurance", "underwriter", "credit analyst", "procurement", "purchasing",
+      "buyer", "secretary", "business analyst", "project coordinator", "project manager", "operations manager", "investment",
+      "wealth", "actuar*", "treasury", "office supervisor", "information clerks", "administration officer",
+      "property manager", "facilities manager"
+    ],
+    "Vendas e Atendimento": [
+      "sales", "salesperson", "sales associate", "sales representative", "retail", "cashier", "customer service",
+      "customer success", "customer experience", "account manager", "account executive", "business development",
+      "store manager", "assistant store manager", "merchandiser", "call centre", "call center", "contact centre",
+      "contact center", "client service", "client services", "marketing", "brand", "real estate agent", "realtor",
+      "inside sales", "outside sales", "telemarketing", "gas station attendant", "service advisor", "store associate",
+      "store", "customer", "advisor", "consultant", "representative", "dealership", "shop manager", "demand generation",
+      "growth marketing"
+    ],
+    "Logística e Transporte": [
+      "driver", "truck driver", "class 1", "class 3", "long haul", "delivery", "courier", "warehouse", "forklift",
+      "shipping", "receiving", "logistics", "supply chain", "dispatcher", "dispatch", "material handler", "picker", "packer",
+      "order picker", "inventory", "freight", "transport", "transportation", "bus driver", "transit operator", "pilot",
+      "aircraft", "aviation", "airline", "railway", "rail", "conductor", "loader", "mover", "stocker", "fleet", "trucking",
+      "hauler", "chauffeur", "drivers", "chauffeurs"
+    ],
+    "Hotelaria e Alimentação": [
+      "cook", "line cook", "prep cook", "chef", "sous chef", "kitchen", "dishwasher", "server", "waiter", "waitress",
+      "bartender", "barista", "food service", "food and beverage", "restaurant", "host", "hostess", "front desk",
+      "housekeeper", "housekeeping", "room attendant", "hotel", "guest service", "guest services", "baker", "bakery",
+      "butcher", "meat cutter", "catering", "cafe", "food counter", "fast food", "crew member", "night auditor", "banquet",
+      "pastry", "lodge", "resort", "hospitality", "food", "culinary", "accommodation", "accommodations", "motel", "hostel",
+      "rooms manager", "cleaner", "cleaners", "cleaning", "laundry attendant", "spa", "tour guide", "meat packing",
+      "fish processing"
+    ],
+    "Educação": [
+      "teacher", "teaching", "tutor", "instructor", "professor", "lecturer", "early childhood", "ece", "childcare",
+      "child care", "daycare", "day care", "educational assistant", "education", "educator", "school", "faculty",
+      "curriculum", "librarian", "nanny", "trainer", "training coordinator", "student", "university", "college", "learning",
+      "learning and development"
+    ],
+    "Agricultura": [
+      "farm", "farmer", "farm worker", "farm labourer", "farm hand", "agricultur*", "agronom*", "greenhouse", "harvest*",
+      "livestock", "cattle", "ranch", "rancher", "dairy", "poultry", "hog", "swine", "beekeep*", "crop", "grain", "feedlot",
+      "equine", "horse", "gardener", "arborist", "forestry", "tree planter", "veterinary", "vet tech", "animal",
+      "irrigation", "seed", "agri", "apiary", "nursery worker", "chicken catcher", "tree service", "veterinarian"
+    ]
+  }
+}

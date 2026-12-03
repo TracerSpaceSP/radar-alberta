@@ -37,3 +37,10 @@ page = (open("src/template.html", encoding="utf-8").read()
 assert "__" not in page.split("<script>")[-1].split("</script>")[0].replace("__proto__", ""), "unfilled placeholder"
 open("index.html", "w", encoding="utf-8").write(page)
 print(f"index.html: {len(live)} jobs, {sum(1 for j in live if j['n'])} with NOC, supabase={args.supabase}, api={api or 'off'}")
+
+# vagas.html: the aggregator page (Adzuna, Jooble, company career pages); reads RPC radar_listings live, no snapshot.
+agg = (open("src/vagas.html", encoding="utf-8").read()
+       .replace("__SUPABASE_URL__", args.supabase.rstrip("/")).replace("__SUPABASE_KEY__", args.key))
+assert "__SUPABASE" not in agg, "unfilled placeholder in vagas.html"
+open("vagas.html", "w", encoding="utf-8").write(agg)
+print("vagas.html: reads radar_listings from", args.supabase)

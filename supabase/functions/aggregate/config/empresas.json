@@ -1,0 +1,7 @@
+{
+  "empresas": [
+    { "nome": "Jobber", "ats": "ashby", "slug": "jobber" },
+    { "nome": "Neo Financial", "ats": "ashby", "slug": "neofinancial" },
+    { "nome": "Benevity", "ats": "ashby", "slug": "benevity" }
+  ]
+}

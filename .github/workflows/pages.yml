@@ -28,8 +28,20 @@ jobs:
       - run: npm ci --omit=dev
       - run: npm test
 
+  test-aggregate:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: supabase/functions/aggregate
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm test
+
   build:
-    needs: test-api
+    needs: [test-api, test-aggregate]
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -45,7 +57,7 @@ jobs:
       - name: Separar só o que vai ao ar
         run: |
           mkdir -p _site/data
-          cp -r index.html img _site/
+          cp -r index.html vagas.html img _site/
           cp data/jobs.json _site/data/
           [ -f data/details.json ] && cp data/details.json _site/data/ || echo '{}' > _site/data/details.json
       - uses: actions/upload-pages-artifact@v3
